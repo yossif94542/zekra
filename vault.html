@@ -3183,6 +3183,37 @@
             content-visibility: auto;
         }
     }
+
+    /* ============================================================
+       ZEKRA v2 DECOR CLEAN-UP FIXES
+       ------------------------------------------------------------
+       1) Hide the decorative "Pixel Hearts" page pattern (body::before
+          / body::after) and the floating .bg-heart images that render
+          as stray pink shapes around / below the glass cards.
+       2) Forbid any horizontal overflow so decorative layers can never
+          bleed outside the page.
+       The cards themselves (colours, text, borders, radius) are untouched.
+       ============================================================ */
+    body::before,
+    body::after {
+        display: none !important;
+        content: none !important;
+        background-image: none !important;
+    }
+
+    .bg-heart {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+    }
+
+    html,
+    body,
+    #b-wrap,
+    #d-zone {
+        overflow-x: hidden !important;
+        max-width: 100vw !important;
+    }
 </style>
 <script>
     // Global State for Mobile Scroll Lock
@@ -4226,7 +4257,7 @@
                             <span class="text-[10px] font-black text-pink-400 uppercase tracking-widest block font-quicksand">Live Vibe 💫</span>
                             <span class="text-lg font-black text-gray-800 font-playfair">Heartbeats in Sync</span>
                         </div>
-                        <button id="btn-gender-toggle" onclick="toggleGenderRole()"
+                        <button id="btn-gender-toggle" data-zk="toggleGenderRole"
                             class="bg-pink-100 hover:bg-pink-200 text-pink-600 px-3 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm active:scale-95 font-quicksand">
                             <span id="gender-role-label">👦 Me (Him)</span>
                             <i class="ri-refresh-line text-[11px]"></i>
@@ -4257,7 +4288,7 @@
 
                     <!-- Custom Mood Trigger -->
                     <div class="flex justify-end">
-                        <button onclick="openCustomMoodModal()"
+                        <button data-zk="openCustomMoodModal"
                             class="text-[11px] font-bold text-pink-500 hover:text-pink-600 bg-pink-50 hover:bg-pink-100/70 border border-pink-200/60 px-4 py-2 rounded-full transition-all flex items-center gap-1.5 active:scale-95 font-quicksand">
                             <i class="ri-add-line"></i> <span>+ Custom Vibe</span>
                         </button>
@@ -4288,22 +4319,22 @@
 
                     <!-- Navigation Controls & Counter -->
                     <div class="flex items-center justify-between pt-4 border-t border-pink-100/60 mt-4">
-                        <button onclick="navigateNotes(-1)" class="w-9 h-9 rounded-full bg-white hover:bg-pink-50 border border-pink-100 text-pink-600 flex items-center justify-center shadow-sm active:scale-90 transition-all" title="Previous">
+                        <button data-zk="navigateNotes" data-arg="-1" class="w-9 h-9 rounded-full bg-white hover:bg-pink-50 border border-pink-100 text-pink-600 flex items-center justify-center shadow-sm active:scale-90 transition-all" title="Previous">
                             <i class="ri-arrow-left-s-line text-lg"></i>
                         </button>
                         <div class="flex items-center gap-2">
-                            <button onclick="randomNote()" class="text-[10px] font-bold text-pink-500 hover:text-pink-600 bg-white px-3 py-1.5 rounded-full border border-pink-100 shadow-xs active:scale-95 flex items-center gap-1 font-quicksand">
+                            <button data-zk="randomNote" class="text-[10px] font-bold text-pink-500 hover:text-pink-600 bg-white px-3 py-1.5 rounded-full border border-pink-100 shadow-xs active:scale-95 flex items-center gap-1 font-quicksand">
                                 <i class="ri-shuffle-line"></i> Random
                             </button>
                             <span id="note-counter" class="text-[10px] font-bold text-gray-400 font-quicksand">0 / 0</span>
                         </div>
-                        <button onclick="navigateNotes(1)" class="w-9 h-9 rounded-full bg-white hover:bg-pink-50 border border-pink-100 text-pink-600 flex items-center justify-center shadow-sm active:scale-90 transition-all" title="Next">
+                        <button data-zk="navigateNotes" data-arg="1" class="w-9 h-9 rounded-full bg-white hover:bg-pink-50 border border-pink-100 text-pink-600 flex items-center justify-center shadow-sm active:scale-90 transition-all" title="Next">
                             <i class="ri-arrow-right-s-line text-lg"></i>
                         </button>
                     </div>
 
                     <!-- Add Note Trigger -->
-                    <button onclick="toggleNewNoteModal(true)"
+                    <button data-zk="toggleNewNoteModal" data-arg="true"
                         class="w-full mt-4 bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-black py-3 rounded-2xl text-[11px] uppercase tracking-wider shadow-md active:scale-95 transition-all font-quicksand flex items-center justify-center gap-2">
                         <i class="ri-edit-line"></i> Write a Love Note ✨
                     </button>
@@ -4371,7 +4402,7 @@
                     </div>
 
                     <!-- Edit Button -->
-                    <button type="button" onclick="openFirstDateEditor()"
+                    <button type="button" data-zk="openFirstDateEditor"
                         class="mt-3 w-full bg-white/90 hover:bg-white text-pink-600 font-bold py-2.5 rounded-2xl text-[11px] shadow-sm active:scale-95 transition-all flex items-center justify-center gap-1.5 font-quicksand border border-pink-200/60 cursor-pointer">
                         <i class="ri-edit-2-line"></i> <span>Edit First Date 💕</span>
                     </button>
@@ -10772,7 +10803,7 @@
         <div class="bg-white rounded-[35px] p-6 w-full max-w-sm shadow-2xl border border-pink-100 text-left animate-in zoom-in-95 duration-200">
             <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
                 <h3 class="text-base font-black text-gray-800 font-playfair">Add Custom Vibe ✨</h3>
-                <button onclick="closeCustomMoodModal()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 text-sm"><i class="ri-close-line"></i></button>
+                <button data-zk="closeCustomMoodModal" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 text-sm"><i class="ri-close-line"></i></button>
             </div>
             
             <div class="mb-3">
@@ -10804,7 +10835,7 @@
         <div class="bg-white rounded-[35px] p-6 w-full max-w-sm shadow-2xl border border-pink-100 text-left animate-in zoom-in-95 duration-200">
             <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
                 <h3 class="text-base font-black text-gray-800 font-playfair">New Love Note 💌</h3>
-                <button onclick="toggleNewNoteModal(false)" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 text-sm"><i class="ri-close-line"></i></button>
+                <button data-zk="toggleNewNoteModal" data-arg="false" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 text-sm"><i class="ri-close-line"></i></button>
             </div>
 
             <div class="mb-3">
@@ -10835,7 +10866,7 @@
                 <h3 class="text-base font-black text-gray-800 font-playfair flex items-center gap-2">
                     <span>Our First Date 💕</span>
                 </h3>
-                <button type="button" onclick="closeFirstDateEditor()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 text-sm hover:bg-pink-100 transition-colors">
+                <button type="button" data-zk="closeFirstDateEditor" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 text-sm hover:bg-pink-100 transition-colors">
                     <i class="ri-close-line"></i>
                 </button>
             </div>
@@ -10872,6 +10903,75 @@
         let loveNotesList = [];
         let currentNoteIndex = 0;
         let futurePlansList = [];
+
+        // ============================================================
+        // EVENT DELEGATION LAYER (survives any section reorder/DOM move)
+        // All feature buttons carry a data-zk="action" (+ optional data-arg).
+        // A single document-level listener handles them, so clicks keep
+        // working even after applySectionOrder() moves sections around.
+        // ============================================================
+        document.addEventListener('click', function (ev) {
+            if (!ev.target) return;
+            const el = ev.target.closest ? ev.target.closest('[data-zk]') : null;
+            if (!el || !el.getAttribute) return;
+            const action = el.getAttribute('data-zk');
+            if (!action) return;
+            const fn = window[action];
+            if (typeof fn !== 'function') {
+                console.warn('ZEKRA: action not found →', action);
+                return;
+            }
+            const rawArg = el.getAttribute('data-arg');
+            if (rawArg === null || rawArg === '') fn();
+            else if (rawArg === 'true') fn(true);
+            else if (rawArg === 'false') fn(false);
+            else if (rawArg !== '' && !isNaN(Number(rawArg))) fn(Number(rawArg));
+            else fn(rawArg);
+        });
+
+        // Keeps the Live Vibe preset grid alive even if it was emptied or the
+        // section got removed & re-attached by the section-order engine.
+        function ensureVibeGridPopulated() {
+            const c = document.getElementById('vibe-buttons-container');
+            if (c && c.children.length === 0) renderVibeButtons();
+        }
+
+        // Watch #d-zone for any DOM move (reorder, re-render, cloud section
+        // order) and re-populate the vibe grid lazily afterwards.
+        // NOTE: do NOT call applySectionOrder() here — doing that would create
+        // an infinite reorder loop (each move triggers this observer again).
+        function watchSectionZone() {
+            const zone = document.getElementById('d-zone');
+            if (!zone || !window.MutationObserver) return;
+            let t = null;
+            const mo = new MutationObserver(function () {
+                clearTimeout(t);
+                t = setTimeout(function () {
+                    ensureVibeGridPopulated();
+                }, 200);
+            });
+            mo.observe(zone, { childList: true, subtree: true });
+        }
+
+        // Give lazy-loaded images explicit dimensions (set once they render)
+        // so Chrome stops reporting "Lazy-loaded images should have explicit
+        // dimensions". No visual change — attributes only codify current size.
+        function fixLazyImageDims() {
+            try {
+                document.querySelectorAll('img[loading="lazy"]:not([width])').forEach(function (img) {
+                    if (img.complete && img.naturalWidth) {
+                        if (!img.getAttribute('width')) img.setAttribute('width', img.naturalWidth);
+                        if (!img.getAttribute('height')) img.setAttribute('height', img.naturalHeight);
+                    } else {
+                        img.addEventListener('load', function h() {
+                            img.removeEventListener('load', h);
+                            if (!img.getAttribute('width') && img.naturalWidth) img.setAttribute('width', img.naturalWidth);
+                            if (!img.getAttribute('height') && img.naturalHeight) img.setAttribute('height', img.naturalHeight);
+                        }, { once: true });
+                    }
+                });
+            } catch (e) {}
+        }
 
         // --- 1. LIVE VIBE / MOOD SYNC ENGINE ---
         const malePresets = [
@@ -11367,6 +11467,8 @@
                     }
                 }
             });
+            // After any reorder the vibe grid must stay populated & clickable.
+            ensureVibeGridPopulated();
         };
 
         let tempSectionOrder = [];
@@ -11512,6 +11614,9 @@
         function initFeatures() {
             updateGenderLabel();
             renderVibeButtons();
+            ensureVibeGridPopulated();
+            watchSectionZone();
+            fixLazyImageDims();
             ensureFirebaseReady(() => {
                 initVibeListeners();
                 initNotesListener();
