@@ -3870,9 +3870,9 @@
                         <!-- Master Config -->
                         <div class="bg-[#1C1821] border border-[#FFD700]/20 p-6 rounded-[32px] shadow-lg">
                             <h4 class="text-[#FFD700] font-black text-[13px] mb-3">⚠️ Master Key Config</h4>
-                            <input type="text" id="admin-master-user" placeholder="Master User"
+                            <input type="text" id="admin-master-user-cfg" placeholder="Master User"
                                 class="w-full bg-[#111] border border-white/10 rounded-2xl px-4 py-3 text-[#FFD700] text-[12px] mb-2 outline-none focus:border-[#FFD700] touch-target">
-                            <input type="text" id="admin-master-pass" placeholder="Master Password"
+                            <input type="text" id="admin-master-pass-cfg" placeholder="Master Password"
                                 class="w-full bg-[#111] border border-white/10 rounded-2xl px-4 py-3 text-[#FFD700] text-[12px] mb-4 outline-none focus:border-[#FFD700] touch-target">
                             <button onclick="updateAdminCreds('master')"
                                 class="w-full bg-[#FFD700] text-black font-black rounded-2xl py-3 text-[12px] active:scale-95 shadow-[0_5px_15px_rgba(255,215,0,0.3)] touch-target">Lock
@@ -4016,7 +4016,7 @@
 
     <canvas id="trail-cvs"></canvas>
     <canvas id="anim-cvs"></canvas>
-    <div id="bg-cvs" class="fixed inset-0 z-[-2]"></div>
+    <div id="bg-cvs-backdrop" class="fixed inset-0 z-[-2]"></div>
 
     <!-- 1. Header Section: Small Top-Left Logo -->
     <div id="zekra-logo" class="fixed top-5 left-5 flex items-center gap-2 z-[100] cursor-pointer"
@@ -4672,7 +4672,7 @@
                     class="w-full h-32 p-4 bg-pink-50/50 rounded-3xl border-2 border-pink-100 outline-none focus:border-pink-300 f-cur text-lg text-gray-700 leading-relaxed transition-all font-bold resize-none"></textarea>
 
                 <div class="bg-gray-50 rounded-2xl p-4">
-                    <label class="text-[9px] font-black text-gray-500 uppercase tracking-widest block mb-2">Pick Unlock
+                    <label for="capsule-date-v2" class="text-[9px] font-black text-gray-500 uppercase tracking-widest block mb-2">Pick Unlock
                         Moment 🔓</label>
                     <input type="datetime-local" id="capsule-date-v2"
                         class="w-full bg-transparent border-none outline-none font-bold text-sm text-gray-700">
@@ -4750,7 +4750,7 @@
 
             <!-- 1. Branding -->
             <div class="t-pan p-act" id="tp-1">
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Floating
+                <label for="float-file" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Floating
                     Trigger Image</label>
                 <div
                     class="w-full bg-gray-50 rounded-[20px] p-4 text-center border-2 border-dashed border-gray-200 mb-6 hover:border-pink-300 transition-colors cursor-pointer relative">
@@ -4761,8 +4761,8 @@
                         Image</span>
                 </div>
 
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Big
-                    Message (Rich Text)</label>
+                <span class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Big
+                    Message (Rich Text)</span>
                 <div class="rich-toolbar flex gap-2 mb-2">
                     <button type="button" onclick="execRich('bold')" class="w-8 h-8 bg-white rounded-lg border border-gray-200 flex items-center justify-center text-xs font-black shadow-sm active:scale-90">B</button>
                     <button type="button" onclick="promptRichColor()" class="w-8 h-8 bg-white rounded-lg border border-gray-200 flex items-center justify-center text-xs font-black shadow-sm active:scale-90 text-pink-500"><i class="ri-palette-line"></i></button>
@@ -4774,7 +4774,7 @@
 
 
 
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Name
+                <label for="user-name-font" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Name
                     Font</label>
                 <select id="user-name-font"
                     class="w-full bg-gray-50 rounded-[20px] p-4 font-bold outline-none mb-4 shadow-sm"
@@ -4791,7 +4791,7 @@
                     <option value="'Why You Mad'">Why You Mad Custom Font 🔒</option>
                 </select>
 
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Header
+                <label for="big-msg-font" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Header
                     Font (Message)</label>
                 <select id="big-msg-font"
                     class="w-full bg-gray-50 rounded-[20px] p-4 font-bold outline-none mb-6 shadow-sm"
@@ -4808,7 +4808,7 @@
                     <option value="'Why You Mad'">Why You Mad Custom Font 🔒</option>
                 </select>
 
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Photo Motion & Performance (سرعة ونمط الحركة)</label>
+                <label for="motion-style-select" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Photo Motion & Performance (سرعة ونمط الحركة)</label>
                 <select id="motion-style-select"
                     class="w-full bg-gray-50 rounded-[20px] p-4 font-bold outline-none mb-6 shadow-sm"
                     onchange="handleMotionSelect(this)">
@@ -4826,7 +4826,7 @@
             <!-- Section Layout & Order -->
             <div class="t-pan" id="tp-order">
                 <div class="mb-4">
-                    <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Page Layout & Section Order</label>
+                    <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Page Layout & Section Order</span>
                     <h3 class="text-sm font-black text-gray-800 font-quicksand flex items-center gap-1.5">
                         <i class="ri-drag-move-2-line text-pink-500"></i> ترتيب وتخصيص أقسام الصفحة 🔀
                     </h3>
@@ -4851,8 +4851,8 @@
 
             <!-- 2. Security -->
             <div class="t-pan" id="tp-2">
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Public Login
-                    Name & Pass</label>
+                <span class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Public Login
+                    Name & Pass</span>
                 <div class="flex gap-2 mb-4">
                     <input id="vaultState-ln"
                         class="w-1/2 bg-gray-50 rounded-[20px] p-4 font-bold outline-none shadow-sm" placeholder="Name">
@@ -4861,13 +4861,13 @@
                         placeholder="Password">
                 </div>
 
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Master Admin
+                <label for="vaultState-mk" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Master Admin
                     Key</label>
                 <input id="vaultState-mk" type="number"
                     class="w-full bg-gray-50 rounded-[20px] p-4 font-bold font-mono outline-none mb-4 shadow-sm"
                     placeholder="0719">
 
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Floating Buddy
+                <label for="vaultState-bud" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Floating Buddy
                     URL</label>
                 <input id="vaultState-bud"
                     class="w-full bg-gray-50 rounded-[20px] p-4 text-xs font-bold font-mono outline-none mb-6 shadow-sm">
@@ -4893,7 +4893,7 @@
                 </div>
                 <div class="space-y-4 mb-6">
                     <div>
-                        <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Audio /
+                        <label for="vaultState-a" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Audio /
                             Music URL</label>
                         <input id="vaultState-a"
                             class="w-full bg-gray-50 rounded-[20px] p-4 font-bold outline-none shadow-sm"
@@ -4901,7 +4901,7 @@
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label
+                            <label for="vaultState-at"
                                 class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Song
                                 Title</label>
                             <input id="vaultState-at"
@@ -4909,7 +4909,7 @@
                                 placeholder="Title">
                         </div>
                         <div>
-                            <label
+                            <label for="vaultState-aa"
                                 class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Artist
                                 Name</label>
                             <input id="vaultState-aa"
@@ -4919,7 +4919,7 @@
                     </div>
                 </div>
 
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Spotify Widget
+                <label for="spotify-widget-style" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Spotify Widget
                     Style</label>
                 <select id="spotify-widget-style"
                     class="w-full bg-gray-50 border border-gray-200 rounded-[20px] p-4 text-sm font-bold text-gray-700 outline-none focus:bg-white shadow-sm transition-all mb-4">
@@ -4929,7 +4929,7 @@
                     <option value="spot-retro">Retro Frosted</option>
                 </select>
 
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Lyrics
+                <label for="music-lyrics-input" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Lyrics
                     (Manual Fallback)</label>
                 <textarea id="music-lyrics-input" rows="3"
                     class="w-full bg-gray-50 rounded-[20px] p-4 font-bold outline-none mb-6 shadow-sm"
@@ -4943,13 +4943,13 @@
             <!-- 4. Gallery (Business Upgrade: File Uploads) -->
             <div class="t-pan" id="tp-4">
                 <div id="gal-upload-container" class="relative">
-                    <label class="text-[9px] font-black text-[#6E6B74] uppercase tracking-widest ml-4 mb-2 block">Upload New Memory</label>
+                    <label for="gal-file" class="text-[9px] font-black text-[#6E6B74] uppercase tracking-widest ml-4 mb-2 block">Upload New Memory</label>
                     <div class="relative w-full bg-[#151319] border border-white/5 rounded-2xl p-4 text-center cursor-pointer hover:bg-white/10 transition-all mb-4">
                         <input type="file" id="gal-file" accept="image/*,video/*" class="absolute inset-0 opacity-0 cursor-pointer">
                         <span id="gal-file-name" class="text-[10px] text-white/40 font-bold uppercase tracking-widest">Click to Choose Media</span>
                     </div>
 
-                    <label class="text-[9px] font-black text-[#6E6B74] uppercase tracking-widest ml-4 mb-2 block">Memory Caption</label>
+                    <label for="gal-cap" class="text-[9px] font-black text-[#6E6B74] uppercase tracking-widest ml-4 mb-2 block">Memory Caption</label>
                     <input id="gal-cap" class="w-full bg-[#151319] border border-white/5 rounded-2xl px-5 py-4 text-white text-[12px] font-bold outline-none focus:border-[#FF7096] transition-all mb-6" placeholder="Add a caption...">
 
                     <button id="btn-add-gal" class="w-full bg-[#FF7096] text-white font-black py-5 rounded-[22px] text-[11px] uppercase tracking-[0.2em] shadow-lg active:scale-95 transition-all">Upload to Vault 🖼️/🎥</button>
@@ -4965,7 +4965,7 @@
                 <h3 class="f-ms uppercase text-xs tracking-widest text-slate-400 mb-6 px-2">Identity & Experience</h3>
                 <div class="space-y-6">
                     <div class="bg-slate-50 p-5 rounded-3xl border border-slate-100">
-                        <label
+                        <label for="vaultState-p-theme"
                             class="text-[10px] font-black uppercase text-slate-400 tracking-widest block mb-3">Profile
                             Identity Theme</label>
                         <select id="vaultState-p-theme"
@@ -4985,16 +4985,16 @@
 
                     <!-- Profile Management Section -->
                     <div class="bg-indigo-50/50 p-6 rounded-[32px] border border-indigo-100/50">
-                        <label class="text-[10px] font-black uppercase text-indigo-400 tracking-widest block mb-4">Account Security Management</label>
+                        <span class="text-[10px] font-black uppercase text-indigo-400 tracking-widest block mb-4">Account Security Management</span>
                         
                         <div class="space-y-4">
                             <div>
-                                <label class="text-[9px] font-black text-gray-400 uppercase ml-3 mb-1 block">Your Public Display Name</label>
+                                <label for="adm-display-name" class="text-[9px] font-black text-gray-400 uppercase ml-3 mb-1 block">Your Public Display Name</label>
                                 <input type="text" id="adm-display-name" placeholder="Enter Name..." 
                                     class="w-full bg-white border border-indigo-100 rounded-2xl p-4 text-xs font-bold outline-none focus:border-indigo-300 transition-all">
                             </div>
                             <div>
-                                <label class="text-[9px] font-black text-gray-400 uppercase ml-3 mb-1 block">Your Secure Password</label>
+                                <label for="adm-display-pass" class="text-[9px] font-black text-gray-400 uppercase ml-3 mb-1 block">Your Secure Password</label>
                                 <input type="text" id="adm-display-pass" placeholder="Enter Password..." 
                                     class="w-full bg-white border border-indigo-100 rounded-2xl p-4 text-xs font-bold outline-none focus:border-indigo-300 transition-all">
                             </div>
@@ -5010,15 +5010,15 @@
             <div class="t-pan" id="tp-5">
                 <div class="space-y-8">
                     <div class="bg-gray-50 rounded-[30px] p-6 border border-gray-100 shadow-sm">
-                        <label class="text-[10px] font-black text-gray-400 uppercase mb-4 block tracking-widest">Card
-                            1</label>
+                        <span class="text-[10px] font-black text-gray-400 uppercase mb-4 block tracking-widest">Card
+                            1</span>
                         <input id="vaultState-c1t"
                             class="w-full bg-white rounded-[15px] p-4 font-bold outline-none mb-3 shadow-sm"
                             placeholder="Title">
                         <input id="vaultState-c1s"
                             class="w-full bg-white rounded-[15px] p-4 font-bold outline-none mb-3 shadow-sm"
                             placeholder="Subtitle">
-                        <label class="text-[9px] font-black text-gray-400 uppercase mb-2 block">Card Background</label>
+                        <label for="c1-file" class="text-[9px] font-black text-gray-400 uppercase mb-2 block">Card Background</label>
                         <div
                             class="w-full bg-white rounded-[15px] p-3 text-center border border-gray-100 mb-3 cursor-pointer relative">
                             <input type="file" id="c1-file" accept="image/*,video/*"
@@ -5028,15 +5028,15 @@
                         </div>
                     </div>
                     <div class="bg-gray-50 rounded-[30px] p-6 border border-gray-100 shadow-sm">
-                        <label class="text-[10px] font-black text-gray-400 uppercase mb-4 block tracking-widest">Card
-                            2</label>
+                        <span class="text-[10px] font-black text-gray-400 uppercase mb-4 block tracking-widest">Card
+                            2</span>
                         <input id="vaultState-c2t"
                             class="w-full bg-white rounded-[15px] p-4 font-bold outline-none mb-3 shadow-sm"
                             placeholder="Title">
                         <input id="vaultState-c2s"
                             class="w-full bg-white rounded-[15px] p-4 font-bold outline-none mb-3 shadow-sm"
                             placeholder="Subtitle">
-                        <label class="text-[9px] font-black text-gray-400 uppercase mb-2 block">Card Background</label>
+                        <label for="c2-file" class="text-[9px] font-black text-gray-400 uppercase mb-2 block">Card Background</label>
                         <div
                             class="w-full bg-white rounded-[15px] p-3 text-center border border-gray-100 mb-3 cursor-pointer relative">
                             <input type="file" id="c2-file" accept="image/*,video/*"
@@ -5046,7 +5046,7 @@
                         </div>
                     </div>
                 </div>
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Wallet
+                <label for="wallet-font-input" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Wallet
                     Font</label>
                 <select id="wallet-font-input"
                     class="w-full bg-gray-50 rounded-[20px] p-4 font-bold outline-none mb-4 shadow-sm">
@@ -5065,7 +5065,7 @@
             <!-- 6. Design -->
             <div class="t-pan" id="tp-6">
                 <!-- Theme Engine Selector -->
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Choose
+                <label for="bg-file" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Choose
                     Wallpaper</label>
                 <div
                     class="w-full bg-gray-50 rounded-[20px] p-4 text-center border-2 border-dashed border-gray-200 mb-6 hover:border-purple-300 transition-colors cursor-pointer relative">
@@ -5103,7 +5103,7 @@
 
             <!-- 7. Mood -->
             <div class="t-pan" id="tp-7">
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Emergency "Why
+                <label for="mood-file" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Emergency "Why
                     Mad" Image</label>
                 <div
                     class="w-full bg-gray-50 rounded-[20px] p-4 text-center border-2 border-dashed border-gray-200 mb-6 hover:border-blue-300 transition-colors cursor-pointer relative">
@@ -5113,13 +5113,13 @@
                         class="text-[11px] font-bold text-gray-400 uppercase truncate px-2 block">Choose Mood
                         Image</span>
                 </div>
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Reasons (One
+                <label for="vaultState-emgr" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Reasons (One
                     per line)</label>
                 <textarea id="vaultState-emgr" rows="4"
                     class="w-full bg-gray-50 rounded-[20px] p-4 text-[12px] font-bold outline-none mb-6 shadow-sm"
                     placeholder="De7ketek..."></textarea>
 
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Mood
+                <label for="mood-font-input" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Mood
                     Font</label>
                 <select id="mood-font-input"
                     class="w-full bg-gray-50 rounded-[20px] p-4 font-bold outline-none mb-6 shadow-sm">
@@ -5138,11 +5138,11 @@
 
             <!-- 8. Events -->
             <div class="t-pan" id="tp-8">
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Our First
+                <label for="vaultState-sd" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Our First
                     Date</label>
                 <input id="vaultState-sd" type="date"
                     class="w-full bg-gray-50 rounded-[20px] p-4 font-bold text-pink-500 outline-none mb-4 shadow-sm">
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Gift Unlock
+                <label for="vaultState-d" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Gift Unlock
                     Date</label>
                 <input id="vaultState-d" type="datetime-local"
                     class="w-full bg-gray-50 rounded-[20px] p-4 font-bold text-pink-500 outline-none mb-6 shadow-sm">
@@ -5153,7 +5153,7 @@
 
             <!-- 9. Secret -->
             <div class="t-pan" id="tp-9">
-                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Targeted Time
+                <label for="capsule-text" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Targeted Time
                     Capsule</label>
                 <textarea id="capsule-text" rows="6"
                     class="w-full bg-gray-50 rounded-[20px] p-4 text-[13px] font-bold text-gray-700 outline-none mb-6 shadow-sm"
@@ -5206,7 +5206,7 @@
             
             <div class="space-y-4 text-left">
                 <div>
-                    <label class="text-[9px] font-black text-pink-500 uppercase tracking-widest ml-4 mb-2 block">Admin Key</label>
+                    <label for="m-key-input" class="text-[9px] font-black text-pink-500 uppercase tracking-widest ml-4 mb-2 block">Admin Key</label>
                     <input type="password" id="m-key-input" placeholder="••••••••" 
                         class="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-white font-bold outline-none focus:border-pink-500 transition-all">
                 </div>
@@ -5342,7 +5342,7 @@
 
                 <!-- Screenshot Upload -->
                 <div class="px-2 mt-2 mb-4">
-                    <label class="block text-sm font-bold text-gray-800 mb-2">Upload Payment Receipt <span
+                    <label for="rech-receipt-img" class="block text-sm font-bold text-gray-800 mb-2">Upload Payment Receipt <span
                             class="text-red-500">*</span></label>
 
                     <!-- Hidden File Input -->
@@ -5564,21 +5564,21 @@
 
                     <div class="w-full flex flex-col gap-4 mb-8">
                         <div class="flex flex-col gap-1">
-                            <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-4">Your
+                            <label for="in-my-name" class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-4">Your
                                 Name</label>
                             <input id="in-my-name"
                                 class="w-full bg-slate-50 border border-slate-100 rounded-3xl p-4 text-center text-sm font-bold text-gray-700 outline-none focus:bg-white shadow-sm"
                                 placeholder="Your Name">
                         </div>
                         <div class="flex flex-col gap-1">
-                            <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-4">Partner's
+                            <label for="in-soul-nick" class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-4">Partner's
                                 Nickname</label>
                             <input id="in-soul-nick"
                                 class="w-full bg-slate-50 border border-slate-100 rounded-3xl p-4 text-center text-sm font-bold text-gray-700 outline-none focus:bg-white shadow-sm"
                                 placeholder="Partner's Nickname">
                         </div>
                         <div class="flex flex-col gap-1">
-                            <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-4">Your
+                            <label for="in-my-nick" class="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-4">Your
                                 Nickname</label>
                             <input id="in-my-nick"
                                 class="w-full bg-slate-50 border border-slate-100 rounded-3xl p-4 text-center text-sm font-bold text-gray-700 outline-none focus:bg-white shadow-sm"
@@ -9865,8 +9865,20 @@
             };
 
             async function updateAdminCreds(userKey) {
-                const userInp = document.getElementById(`admin-${userKey}-user`);
-                const passInp = document.getElementById(`admin-${userKey}-pass`);
+                // Master has two UI blocks: System Console "Master Root Credentials"
+                // and Admin "Master Key Config" (admin-master-user-cfg / -pass-cfg).
+                // Prefer the config block when it has values, otherwise fall back
+                // to the root-credentials block so both "Update" buttons work.
+                let userInp = null, passInp = null;
+                if (userKey === 'master') {
+                    const cfgUser = document.getElementById('admin-master-user-cfg');
+                    const cfgPass = document.getElementById('admin-master-pass-cfg');
+                    userInp = (cfgUser && cfgUser.value.trim()) ? cfgUser : document.getElementById('admin-master-user');
+                    passInp = (cfgPass && cfgPass.value.trim()) ? cfgPass : document.getElementById('admin-master-pass');
+                } else {
+                    userInp = document.getElementById(`admin-${userKey}-user`);
+                    passInp = document.getElementById(`admin-${userKey}-pass`);
+                }
 
                 if (!userInp || !passInp || !userInp.value.trim() || !passInp.value.trim()) {
                     alert("Please enter both username and password.");
@@ -10764,7 +10776,7 @@
             </div>
             
             <div class="mb-3">
-                <label class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Choose Emoji:</label>
+                <label for="custom-emoji-input" class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Choose Emoji:</label>
                 <div class="flex gap-2 justify-start mb-2" id="custom-emoji-picker">
                     <span onclick="pickCustomEmoji('🎮')" class="cursor-pointer text-2xl hover:scale-125 transition-transform p-1">🎮</span>
                     <span onclick="pickCustomEmoji('😴')" class="cursor-pointer text-2xl hover:scale-125 transition-transform p-1">😴</span>
@@ -10777,7 +10789,7 @@
             </div>
 
             <div class="mb-5">
-                <label class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Vibe Description:</label>
+                <label for="custom-text-input" class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Vibe Description:</label>
                 <input type="text" id="custom-text-input" placeholder="e.g. Gaming, Studying, Thinking of you" class="w-full bg-gray-50 border border-gray-200 rounded-2xl p-3 text-xs font-bold text-gray-800 outline-none focus:border-pink-400 font-quicksand text-left">
             </div>
 
@@ -10796,17 +10808,17 @@
             </div>
 
             <div class="mb-3">
-                <label class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Author Name:</label>
+                <label for="new-note-author" class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Author Name:</label>
                 <input type="text" id="new-note-author" placeholder="Your name..." class="w-full bg-gray-50 border border-gray-200 rounded-2xl p-3 text-xs font-bold text-gray-800 outline-none focus:border-pink-400 font-quicksand text-left">
             </div>
 
             <div class="mb-3">
-                <label class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Date:</label>
+                <label for="new-note-date" class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Date:</label>
                 <input type="date" id="new-note-date" class="w-full bg-gray-50 border border-gray-200 rounded-2xl p-3 text-xs font-bold text-gray-800 outline-none focus:border-pink-400 font-quicksand text-left">
             </div>
 
             <div class="mb-5">
-                <label class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Your Message:</label>
+                <label for="new-note-content" class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Your Message:</label>
                 <textarea id="new-note-content" rows="4" placeholder="Pour your heart out here... ✨" class="w-full bg-gray-50 border border-gray-200 rounded-2xl p-3 text-xs font-bold text-gray-800 outline-none focus:border-pink-400 font-quicksand text-left"></textarea>
             </div>
 
@@ -10829,17 +10841,17 @@
             </div>
 
             <div class="mb-3">
-                <label class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Memory Title:</label>
+                <label for="first-date-title-input" class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Memory Title:</label>
                 <input type="text" id="first-date-title-input" placeholder="Our First Date" class="w-full bg-gray-50 border border-gray-200 rounded-2xl p-3 text-xs font-bold text-gray-800 outline-none focus:border-pink-400 font-quicksand text-left">
             </div>
 
             <div class="mb-3">
-                <label class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Pick Date (Calendar):</label>
+                <label for="first-date-calendar-input" class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Pick Date (Calendar):</label>
                 <input type="date" id="first-date-calendar-input" class="w-full bg-gray-50 border border-gray-200 rounded-2xl p-3 text-xs font-bold text-gray-800 outline-none focus:border-pink-400 font-quicksand text-left">
             </div>
 
             <div class="mb-5">
-                <label class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Subtitle / Romantic Note:</label>
+                <label for="first-date-sub-input" class="text-[11px] font-bold text-gray-500 block mb-1 font-quicksand">Subtitle / Romantic Note:</label>
                 <input type="text" id="first-date-sub-input" placeholder="October 10, 2024 ♡ The best day ever" class="w-full bg-gray-50 border border-gray-200 rounded-2xl p-3 text-xs font-bold text-gray-800 outline-none focus:border-pink-400 font-quicksand text-left">
             </div>
 
@@ -11495,7 +11507,9 @@
         }
 
         // --- INITIALIZATION ---
-        window.addEventListener('DOMContentLoaded', () => {
+        // Run eagerly: if the document already finished parsing (e.g. cached/edge
+        // cases where DOMContentLoaded already fired), run now instead of waiting.
+        function initFeatures() {
             updateGenderLabel();
             renderVibeButtons();
             ensureFirebaseReady(() => {
@@ -11506,7 +11520,12 @@
             });
             window.applySectionOrder();
             window.renderSectionOrderAdminUI(true);
-        });
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initFeatures);
+        } else {
+            initFeatures();
+        }
 
         // Hook after buildUI runs
         const origBuildUICore = window._buildUICore;
