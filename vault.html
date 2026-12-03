@@ -4953,6 +4953,23 @@
                     <option value="lite">📱 Battery Saver (توفير البطارية والأجهزة الضعيفة)</option>
                 </select>
 
+                <!-- Start Date / Days Together Control -->
+                <div class="bg-pink-50/70 border border-pink-100 rounded-[24px] p-4 mb-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <label for="admin-start-date-input" class="text-[10px] font-black text-pink-500 uppercase tracking-widest block">Start Date / Days Together (تاريخ البداية)</label>
+                        <span id="admin-days-preview" class="text-[10px] font-black text-pink-600 bg-white px-2.5 py-0.5 rounded-full border border-pink-100">❤️ 0 Days</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <input id="admin-start-date-input" type="date"
+                            oninput="previewAdminStartDate(this.value)"
+                            class="flex-1 bg-white rounded-[16px] p-3.5 text-sm font-bold text-pink-600 outline-none border border-pink-100 focus:border-pink-400 shadow-sm">
+                        <button type="button" id="btn-save-start-date" onclick="saveStartDateFromAdmin()"
+                            class="bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-[16px] px-5 py-3.5 font-black uppercase text-[11px] tracking-wider shadow-md active:scale-95 transition-all cursor-pointer whitespace-nowrap">
+                            Save Date 📅
+                        </button>
+                    </div>
+                </div>
+
                 <button id="btn-sv-basics"
                     class="w-full bg-[#ff7096] text-white rounded-[30px] py-5 font-black uppercase text-[12px] shadow-lg active:scale-95 b-svadm">Save
                     Branding 🎨</button>
@@ -5273,9 +5290,9 @@
 
             <!-- 8. Events -->
             <div class="t-pan" id="tp-8">
-                <label for="vaultState-sd" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Our First
-                    Date</label>
+                <label for="vaultState-sd" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Start Date / Days Together (تاريخ البداية)</label>
                 <input id="vaultState-sd" type="date"
+                    oninput="previewAdminStartDate(this.value)"
                     class="w-full bg-gray-50 rounded-[20px] p-4 font-bold text-pink-500 outline-none mb-4 shadow-sm">
                 <label for="vaultState-d" class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Gift Unlock
                     Date</label>
@@ -5283,7 +5300,7 @@
                     class="w-full bg-gray-50 rounded-[20px] p-4 font-bold text-pink-500 outline-none mb-6 shadow-sm">
                 <button id="btn-sv-date"
                     class="w-full bg-yellow-400 text-yellow-900 rounded-[20px] py-4 font-black uppercase text-[12px] shadow-lg active:scale-95 b-svadm">Save
-                    Dates 📅</button>
+                    Date 📅</button>
             </div>
 
             <!-- 9. Secret -->
@@ -6162,15 +6179,23 @@
                                     vaultState = target;
                                     window.vaultState = target;
 
-                                    // Sync identity / mainTitle if present
+                                    // Sync identity / mainTitle / settings.sd if present
                                     const idData = vaultData.identity || {};
                                     const configData = vaultData.config || {};
                                     const newTitle = idData.mainTitle || configData.mainTitle || data.n;
                                     if (newTitle) {
                                         vaultState.n = newTitle;
                                     }
+                                    if (!data.sd && vaultData.settings && vaultData.settings.sd) {
+                                        vaultState.sd = vaultData.settings.sd;
+                                    }
 
                                     try { localStorage.setItem(DB_ID, JSON.stringify(vaultState)); } catch (e) {}
+
+                                    const admStartInp = document.getElementById('admin-start-date-input');
+                                    if (admStartInp && document.activeElement !== admStartInp) admStartInp.value = vaultState.sd || '';
+                                    const tabStartInp = document.getElementById('vaultState-sd');
+                                    if (tabStartInp && document.activeElement !== tabStartInp) tabStartInp.value = vaultState.sd || '';
 
                                     buildUI(true);
                                     if (typeof syncUI === 'function') syncUI();
@@ -6571,13 +6596,18 @@
                     }
 
                     // SMART LIVE COUNTER
-                    const sDt = new Date(vaultState.sd + 'T00:00:00');
-                    const nDt = new Date();
-                    const dfc = Math.floor((nDt - sDt) / 86400000);
-                    const uiDay = document.getElementById('ui-day');
-                    if (uiDay) uiDay.innerText = isNaN(dfc) ? 0 : dfc;
-                    const uiDayVal = document.getElementById('ui-day-val');
-                    if (uiDayVal) uiDayVal.innerText = isNaN(dfc) ? 0 : dfc;
+                    if (typeof window.updateDaysTogetherCounter === 'function') {
+                        window.updateDaysTogetherCounter(vaultState.sd);
+                    } else {
+                        const sDt = new Date(vaultState.sd + 'T00:00:00');
+                        const nDt = new Date();
+                        const todayLocal = new Date(nDt.getFullYear(), nDt.getMonth(), nDt.getDate());
+                        const dfc = Math.max(0, Math.round((todayLocal - sDt) / 86400000));
+                        const uiDay = document.getElementById('ui-day');
+                        if (uiDay) uiDay.innerText = isNaN(dfc) ? 0 : dfc;
+                        const uiDayVal = document.getElementById('ui-day-val');
+                        if (uiDayVal) uiDayVal.innerText = isNaN(dfc) ? 0 : dfc;
+                    }
 
                     const midnight = new Date(); midnight.setHours(24, 0, 0, 0);
                     setTimeout(buildUI, midnight - new Date() + 1000);
@@ -8041,6 +8071,87 @@
                 return plain ? s : '';
             }
 
+            window.calcDaysTogether = function (sdStr) {
+                if (!sdStr) return 0;
+                const sDt = new Date(String(sdStr).trim() + 'T00:00:00');
+                if (isNaN(sDt.getTime())) return 0;
+                const nDt = new Date();
+                const todayLocal = new Date(nDt.getFullYear(), nDt.getMonth(), nDt.getDate());
+                const diff = Math.round((todayLocal - sDt) / 86400000);
+                return Math.max(0, isNaN(diff) ? 0 : diff);
+            };
+
+            window.previewAdminStartDate = function (sdStr) {
+                const days = window.calcDaysTogether(sdStr);
+                const preview = document.getElementById('admin-days-preview');
+                if (preview) preview.innerText = `❤️ ${days} Days`;
+            };
+
+            window.updateDaysTogetherCounter = function (sdStr) {
+                const targetSd = sdStr || (window.vaultState && window.vaultState.sd) || vaultState.sd || '';
+                const days = window.calcDaysTogether(targetSd);
+                const uiDay = document.getElementById('ui-day');
+                if (uiDay) uiDay.innerText = days;
+                const uiDayVal = document.getElementById('ui-day-val');
+                if (uiDayVal) uiDayVal.innerText = days;
+                window.previewAdminStartDate(targetSd);
+                return days;
+            };
+
+            window.saveStartDateFromAdmin = async function () {
+                const inp1 = document.getElementById('admin-start-date-input');
+                const inp2 = document.getElementById('vaultState-sd');
+                const newDate = ((inp1 && inp1.value) || (inp2 && inp2.value) || '').trim();
+                if (!newDate) {
+                    alert('⚠️ الرجاء اختيار تاريخ البداية أولاً.');
+                    return;
+                }
+
+                const btn = document.getElementById('btn-save-start-date');
+                const origHtml = btn ? btn.innerHTML : '';
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '⏳ Saving...';
+                }
+
+                try {
+                    const nowTs = Date.now();
+                    vaultState.sd = newDate;
+                    vaultState.sdUpdatedAt = nowTs;
+                    if (window.vaultState) {
+                        window.vaultState.sd = newDate;
+                        window.vaultState.sdUpdatedAt = nowTs;
+                    }
+                    if (inp1) inp1.value = newDate;
+                    if (inp2) inp2.value = newDate;
+
+                    const days = window.updateDaysTogetherCounter(newDate);
+                    svDB();
+                    await pushToCloud();
+
+                    const vaultId = (typeof SanctuaryEngine !== 'undefined' && SanctuaryEngine.getActiveUID)
+                        ? SanctuaryEngine.getActiveUID()
+                        : currentUser;
+                    if (vaultId && vaultId !== 'guest' && window.firebaseData) {
+                        try {
+                            await window.firebaseData.ref(`users/${vaultId}/settings/sd`).set(newDate);
+                        } catch (e) {}
+                    }
+
+                    if (btn) btn.innerHTML = '✅ Saved!';
+                    alert(`✅ تم حفظ تاريخ البداية وتحديث العدّاد (${days} يوم) بنجاح! 💕`);
+                } catch (e) {
+                    alert('Save Date Failed: ' + (e.message || e));
+                } finally {
+                    setTimeout(() => {
+                        if (btn) {
+                            btn.disabled = false;
+                            btn.innerHTML = origHtml || 'Save Date 📅';
+                        }
+                    }, 900);
+                }
+            };
+
             async function openAdminSheet() {
                 const motionSel = document.getElementById('motion-style-select');
                 if (motionSel && vaultState.motionStyle) motionSel.value = vaultState.motionStyle;
@@ -8052,7 +8163,7 @@
                     'vaultState-bg': 'bg', 'vaultState-dim': 'dim', 'vaultState-pixel': 'pixel',
                     'welcome-msg-input': 'longMessage', 'user-name-input': 'n', 'user-name-font': 'userNameFont', 'big-msg-font': 'bigFont',
                     'vaultState-emg': 'moodImg', 'vaultState-emgr': 'moodReasons', 'mood-font-input': 'moodFont',
-                    'vaultState-sd': 'sd', 'vaultState-d': 'd'
+                    'vaultState-sd': 'sd', 'admin-start-date-input': 'sd', 'vaultState-d': 'd'
                 };
                 Object.keys(map).forEach(id => {
                     const el = document.getElementById(id); if (!el) return;
@@ -8060,6 +8171,7 @@
                     else if (el.contentEditable === 'true') el.innerHTML = vaultState[map[id]] || '';
                     else el.value = vaultState[map[id]] || '';
                 });
+                window.previewAdminStartDate(vaultState.sd);
 
                 // Populate Partner A & Partner B Story labels and fields cleanly from stories + vaultState
                 if (typeof window.syncAdminStoryFields === 'function') {
@@ -8124,6 +8236,20 @@
                                 vaultState[map[id]] = newVal;
                             }
                         });
+                        const adminSdEl = document.getElementById('admin-start-date-input');
+                        const tabSdEl = document.getElementById('vaultState-sd');
+                        if (btn.id === 'btn-sv-date' && tabSdEl && tabSdEl.value) {
+                            vaultState.sd = tabSdEl.value;
+                            vaultState.sdUpdatedAt = Date.now();
+                            if (adminSdEl) adminSdEl.value = tabSdEl.value;
+                        } else if (adminSdEl && adminSdEl.value && adminSdEl.value !== vaultState.sd) {
+                            vaultState.sd = adminSdEl.value;
+                            vaultState.sdUpdatedAt = Date.now();
+                            if (tabSdEl) tabSdEl.value = adminSdEl.value;
+                        }
+                        if (typeof window.updateDaysTogetherCounter === 'function') {
+                            window.updateDaysTogetherCounter(vaultState.sd);
+                        }
                         const storyAEl = document.getElementById('welcome-msg-input');
                         const storyBEl = document.getElementById('story-b-input');
                         const storyAText = storyAEl ? cleanStoryInputHtml(storyAEl.innerHTML) : (vaultState.longMessage || '');
@@ -12670,7 +12796,10 @@
                 window.vaultState.c1mode = mode;
                 window.vaultState.c1note = freeText;
                 window.vaultState.c1img = imageUrl;
-                if (calDate) window.vaultState.sd = calDate;
+                if (calDate) {
+                    window.vaultState.sd = calDate;
+                    window.vaultState.sdUpdatedAt = Date.now();
+                }
             }
 
             const walC1 = document.getElementById('wal-c1');
@@ -12688,6 +12817,11 @@
             if (admS) admS.value = finalSub;
             const admSd = document.getElementById('vaultState-sd');
             if (admSd && calDate) admSd.value = calDate;
+            const admStartSd = document.getElementById('admin-start-date-input');
+            if (admStartSd && calDate) admStartSd.value = calDate;
+            if (calDate && typeof window.updateDaysTogetherCounter === 'function') {
+                window.updateDaysTogetherCounter(calDate);
+            }
 
             if (typeof window.svDB === 'function') window.svDB(true);
             await Promise.all([
@@ -12716,7 +12850,12 @@
                 if (window.vaultState) {
                     if (val.title) window.vaultState.c1t = val.title;
                     if (val.subtitle) window.vaultState.c1s = val.subtitle;
-                    if (val.date) window.vaultState.sd = val.date;
+                    if (val.date && (!window.vaultState.sd || (val.updatedAt || 0) > (window.vaultState.sdUpdatedAt || 0))) {
+                        window.vaultState.sd = val.date;
+                        if (typeof window.updateDaysTogetherCounter === 'function') {
+                            window.updateDaysTogetherCounter(val.date);
+                        }
+                    }
                     window.vaultState.c1mode = firstDateExtraState.mode;
                     window.vaultState.c1note = firstDateExtraState.freeText;
                     window.vaultState.c1img = firstDateExtraState.imageUrl;
