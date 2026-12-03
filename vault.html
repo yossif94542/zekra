@@ -3186,6 +3186,32 @@
         display: none;
     }
 
+    /* Standalone fallback styling for Feature Modals (CSP / Tailwind independent) */
+    .zekra-feature-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 100050;
+        background: rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        opacity: 1;
+        visibility: visible;
+    }
+    .zekra-feature-modal-card {
+        background: #ffffff;
+        border-radius: 35px;
+        padding: 24px;
+        width: 100%;
+        max-width: 384px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        border: 1px solid #fce7f3;
+        position: relative;
+        z-index: 1;
+    }
+
     /* ============================================================
        ZEKRA v2 DECOR CLEAN-UP FIXES
        ------------------------------------------------------------
@@ -4693,7 +4719,6 @@
             </div>
         </div>
     </div>
-    </div>
 
 
     <!-- GIFT BOT TRIGGER -->
@@ -5648,6 +5673,7 @@
                 </div>
             </div>
         </div>
+    </div>
 
         <script>
             // --- ZEKRA GLOBAL CORE 🛡️ ---
@@ -10832,8 +10858,8 @@
             </div>
 
     <!-- MODAL: Custom Mood Creator -->
-    <div id="modal-custom-mood" style="display: none;" onclick="if(event.target===this) closeCustomMoodModal()" class="hidden fixed inset-0 z-[100050] bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-[35px] p-6 w-full max-w-sm shadow-2xl border border-pink-100 text-left animate-in zoom-in-95 duration-200">
+    <div id="modal-custom-mood" style="display: none;" onclick="if(event.target===this) closeCustomMoodModal()" class="zekra-feature-modal hidden fixed inset-0 z-[100050] bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="zekra-feature-modal-card bg-white rounded-[35px] p-6 w-full max-w-sm shadow-2xl border border-pink-100 text-left animate-in zoom-in-95 duration-200">
             <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
                 <h3 class="text-base font-black text-gray-800 font-playfair">Add Custom Vibe ✨</h3>
                 <button type="button" data-zk="closeCustomMoodModal" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 text-sm cursor-pointer"><i class="ri-close-line"></i></button>
@@ -10864,8 +10890,8 @@
     </div>
 
     <!-- MODAL: Add New Love Note -->
-    <div id="modal-new-note" style="display: none;" onclick="if(event.target===this) toggleNewNoteModal(false)" class="hidden fixed inset-0 z-[100050] bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-[35px] p-6 w-full max-w-sm shadow-2xl border border-pink-100 text-left animate-in zoom-in-95 duration-200">
+    <div id="modal-new-note" style="display: none;" onclick="if(event.target===this) toggleNewNoteModal(false)" class="zekra-feature-modal hidden fixed inset-0 z-[100050] bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="zekra-feature-modal-card bg-white rounded-[35px] p-6 w-full max-w-sm shadow-2xl border border-pink-100 text-left animate-in zoom-in-95 duration-200">
             <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
                 <h3 class="text-base font-black text-gray-800 font-playfair">New Love Note 💌</h3>
                 <button type="button" data-zk="toggleNewNoteModal" data-arg="false" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 text-sm cursor-pointer"><i class="ri-close-line"></i></button>
@@ -10893,8 +10919,8 @@
     </div>
 
     <!-- MODAL: Edit Our First Date 💕 -->
-    <div id="modal-first-date" style="display: none;" onclick="if(event.target===this) closeFirstDateEditor()" class="hidden fixed inset-0 z-[100050] bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-[35px] p-6 w-full max-w-sm shadow-2xl border border-pink-100 text-left animate-in zoom-in-95 duration-200">
+    <div id="modal-first-date" style="display: none;" onclick="if(event.target===this) closeFirstDateEditor()" class="zekra-feature-modal hidden fixed inset-0 z-[100050] bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="zekra-feature-modal-card bg-white rounded-[35px] p-6 w-full max-w-sm shadow-2xl border border-pink-100 text-left animate-in zoom-in-95 duration-200">
             <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
                 <h3 class="text-base font-black text-gray-800 font-playfair flex items-center gap-2">
                     <span>Our First Date 💕</span>
@@ -11206,19 +11232,27 @@
             }
         }
 
+        function showFeatureModal(m) {
+            if (!m) return;
+            m.classList.remove('hidden');
+            m.style.display = 'flex';
+            m.style.opacity = '1';
+            m.style.visibility = 'visible';
+            m.style.pointerEvents = 'auto';
+            m.style.zIndex = '100050';
+        }
+        function hideFeatureModal(m) {
+            if (!m) return;
+            m.style.display = 'none';
+            m.style.pointerEvents = 'none';
+            m.classList.add('hidden');
+        }
+
         window.openCustomMoodModal = function() {
-            const m = document.getElementById('modal-custom-mood');
-            if (m) {
-                m.style.display = 'flex';
-                m.classList.remove('hidden');
-            }
+            showFeatureModal(document.getElementById('modal-custom-mood'));
         };
         window.closeCustomMoodModal = function() {
-            const m = document.getElementById('modal-custom-mood');
-            if (m) {
-                m.style.display = 'none';
-                m.classList.add('hidden');
-            }
+            hideFeatureModal(document.getElementById('modal-custom-mood'));
         };
         window.pickCustomEmoji = function(emoji) {
             const inp = document.getElementById('custom-emoji-input');
@@ -11250,8 +11284,7 @@
             const m = document.getElementById('modal-new-note');
             if (!m) return;
             if (show) {
-                m.style.display = 'flex';
-                m.classList.remove('hidden');
+                showFeatureModal(m);
                 const authorInp = document.getElementById('new-note-author');
                 const dateInp = document.getElementById('new-note-date');
                 if (authorInp && !authorInp.value) {
@@ -11262,8 +11295,7 @@
                     dateInp.value = new Date().toISOString().split('T')[0];
                 }
             } else {
-                m.style.display = 'none';
-                m.classList.add('hidden');
+                hideFeatureModal(m);
             }
         };
 
@@ -11453,16 +11485,11 @@
             if (dateInp && window.vaultState && /^\d{4}-\d{2}-\d{2}$/.test(window.vaultState.sd || '')) {
                 dateInp.value = window.vaultState.sd;
             }
-            m.style.display = 'flex';
-            m.classList.remove('hidden');
+            showFeatureModal(m);
         };
 
         window.closeFirstDateEditor = function() {
-            const m = document.getElementById('modal-first-date');
-            if (m) {
-                m.style.display = 'none';
-                m.classList.add('hidden');
-            }
+            hideFeatureModal(document.getElementById('modal-first-date'));
         };
 
         window.saveFirstDateSubmit = async function() {
