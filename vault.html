@@ -173,6 +173,10 @@
         overflow: hidden !important;
     }
 
+    body.chat-open .bottom-nav-bar {
+        display: none !important;
+    }
+
     #profile-overlay,
     #profile-overlay .soul-card,
     #profile-overlay .msg-footer,
@@ -1596,11 +1600,12 @@
     /* Messenger Chat Area */
     .msg-body {
         flex: 1;
+        min-height: 0;
         overflow-y: auto;
-        padding: 25px;
+        padding: 20px 18px 24px;
         display: flex;
         flex-direction: column;
-        gap: 15px;
+        gap: 14px;
         background: #ffffff;
         -webkit-overflow-scrolling: touch;
         scroll-behavior: smooth;
@@ -1664,20 +1669,20 @@
 
     /* Messenger Footer Replacement (Image Style) */
     .msg-footer {
-        position: fixed !important;
-        bottom: 70px !important;
-        left: 0 !important;
+        position: relative !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
         width: 100% !important;
-        max-width: 500px !important;
-        margin: 0 auto !important;
-        right: 0 !important;
-        padding: 10px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px));
         display: flex;
         align-items: center;
         gap: 12px;
         background: #ffffff;
-        border-top: 1px solid rgba(0,0,0,0.05);
-        z-index: 9999 !important;
+        border-top: 1px solid rgba(0,0,0,0.06);
+        z-index: 20 !important;
         flex-shrink: 0;
     }
 
@@ -1766,17 +1771,17 @@
         position: absolute;
         left: 20px;
         right: 20px;
-        bottom: 85px;
-        height: 40px;
-        background: rgba(255, 77, 77, 0.1);
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+        height: 42px;
+        background: rgba(255, 77, 77, 0.12);
         backdrop-filter: blur(10px);
         border-radius: 20px;
         display: none;
         align-items: center;
         justify-content: center;
         gap: 4px;
-        border: 1px solid rgba(255, 77, 77, 0.2);
-        z-index: 10;
+        border: 1px solid rgba(255, 77, 77, 0.25);
+        z-index: 30;
     }
 
     .msg-wave.show {
@@ -3116,6 +3121,7 @@
         display: flex !important;
         flex-direction: column;
         overflow-y: auto !important;
+        padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(36px + env(safe-area-inset-bottom, 0px)) !important;
     }
 
     /* STORE ICON FIXED BOTTOM RIGHT */
@@ -5622,7 +5628,7 @@
                     <span id="hdr-coins"
                         class="text-[12px] font-black text-amber-500 bg-amber-50 px-3 py-1 rounded-full border border-amber-100 flex items-center gap-1">🪙
                         0</span>
-                    <i class="ri-settings-4-fill msg-gear" id="btn-msg-set" style="font-size: 24px;"></i>
+                    <i class="ri-settings-4-fill msg-gear cursor-pointer" id="btn-msg-set" role="button" aria-label="Chat settings" style="font-size: 24px;"></i>
                 </div>
             </div>
 
@@ -5640,12 +5646,12 @@
             </div>
 
             <!-- Live Typing Indicator Placeholder -->
-            <div id="typing-indicator" class="text-xs text-gray-400 font-bold ml-6 mb-2 hidden italic">typing...</div>
+            <div id="typing-indicator" class="text-xs text-pink-500 font-bold px-5 py-1 bg-white flex-shrink-0 hidden italic">typing...</div>
 
             <!-- Messenger Footer -->
             <div class="msg-footer">
-                <div class="msg-btn-plus" id="msg-img-btn"><i class="ri-add-line"></i></div>
-                <input type="file" id="msg-file-input" class="hidden" accept="image/*,video/*">
+                <div class="msg-btn-plus" id="msg-img-btn" title="Send photo, video or audio"><i class="ri-add-line"></i></div>
+                <input type="file" id="msg-file-input" class="hidden" accept="image/*,video/*,audio/*">
 
                 <div class="msg-input-wrap">
                     <input type="text" id="soul-chat-input" class="msg-input" placeholder="What's on your mind">
@@ -5665,7 +5671,7 @@
                 <div class="flex items-center justify-between mb-2">
                     <h2 class="text-2xl font-black text-gray-800 f-ser">Settings</h2>
                     <div class="flex items-center gap-2">
-                        <button onclick="firebase.database().goOnline()"
+                        <button type="button" onclick="window.refreshChatConnection && window.refreshChatConnection()"
                             class="text-[9px] font-black bg-pink-100 text-pink-600 px-2 py-0.5 rounded-full active:scale-95 transition-all">REFRESH
                             ⚡</button>
                         <div id="fb-status-badge"
@@ -5720,11 +5726,17 @@
                     </div>
 
                     <div class="w-full flex flex-col gap-3 mb-8">
-                        <button onclick="changeChatBackground()"
-                            class="w-full bg-slate-100 text-slate-600 rounded-[20px] py-4 font-black uppercase tracking-widest text-[10px] hover:bg-slate-200 transition-colors shadow-sm flex items-center justify-center gap-2">
-                            <i class="ri-image-edit-line text-lg"></i> Change Chat Background
-                        </button>
-                        <button onclick="SanctuaryEngine.logout()"
+                        <div class="flex gap-2">
+                            <button type="button" onclick="changeChatBackground()"
+                                class="flex-1 bg-slate-100 text-slate-600 rounded-[20px] py-4 font-black uppercase tracking-widest text-[10px] hover:bg-slate-200 transition-colors shadow-sm flex items-center justify-center gap-2">
+                                <i class="ri-image-edit-line text-lg"></i> Change Chat Background
+                            </button>
+                            <button type="button" onclick="window.clearChatBackground && window.clearChatBackground()"
+                                class="bg-slate-100 text-slate-500 rounded-[20px] px-4 py-4 font-black uppercase tracking-widest text-[10px] hover:bg-slate-200 transition-colors shadow-sm flex items-center justify-center" title="Reset Chat Background">
+                                <i class="ri-delete-bin-6-line text-lg"></i>
+                            </button>
+                        </div>
+                        <button type="button" onclick="SanctuaryEngine.logout()"
                             class="w-full bg-red-100/50 text-red-500 rounded-[20px] py-4 font-black uppercase tracking-widest text-[10px] hover:bg-red-200/50 transition-colors shadow-sm flex items-center justify-center gap-2">
                             <i class="ri-logout-circle-line text-lg"></i> Logout / Switch Profile
                         </button>
@@ -6712,29 +6724,42 @@
             window.compressToBase64 = compressToBase64;
 
             // CLOUDINARY UPLOADER 🛡️ (Replaces Firebase Storage)
-            async function uploadToStorage(file, path) {
+            async function uploadToStorage(file, path, resourceType = null) {
                 try {
                     console.log("🚀 Starting Cloudinary Upload...");
                     const formData = new FormData();
-                    formData.append('file', file);
+                    const fileName = (path && String(path).split('/').pop()) || (file && file.name) || 'upload.bin';
+                    formData.append('file', file, fileName);
                     formData.append('upload_preset', 'zekra_vault_media');
 
-                    // ★ DYNAMIC ENDPOINT: Use /video/upload for video files, /image/upload for images
-                    const isVideo = file && (file.type && file.type.startsWith('video/'));
-                    const endpoint = isVideo
-                        ? 'https://api.cloudinary.com/v1_1/dtxzjtlju/video/upload'
-                        : 'https://api.cloudinary.com/v1_1/dtxzjtlju/image/upload';
+                    // ★ DYNAMIC ENDPOINT: Use /video/upload for video & audio files, /image/upload for images
+                    const mime = (file && file.type ? file.type : '').toLowerCase();
+                    const pathLower = String(path || '').toLowerCase();
+                    const isAudioOrVideo = resourceType === 'video'
+                        || resourceType === 'audio'
+                        || mime.startsWith('video/')
+                        || mime.startsWith('audio/')
+                        || /\.(mp4|webm|mov|m4v|ogg|mp3|wav|m4a|aac|opus)(\?|$)/i.test(pathLower);
+
+                    const endpoint = resourceType === 'auto'
+                        ? 'https://api.cloudinary.com/v1_1/dtxzjtlju/auto/upload'
+                        : (isAudioOrVideo
+                            ? 'https://api.cloudinary.com/v1_1/dtxzjtlju/video/upload'
+                            : 'https://api.cloudinary.com/v1_1/dtxzjtlju/image/upload');
 
                     const response = await fetch(endpoint, {
                         method: 'POST',
                         body: formData
                     });
 
-                    if (!response.ok) throw new Error("Cloudinary Upload Failed");
+                    if (!response.ok) {
+                        const errText = await response.text().catch(() => '');
+                        throw new Error(`Cloudinary Upload Failed (${response.status}): ${errText}`);
+                    }
 
                     const data = await response.json();
                     const url = data.secure_url;
-                    console.log(`✅ Cloudinary ${isVideo ? 'Video' : 'Image'} Upload Success:`, url);
+                    console.log(`✅ Cloudinary ${isAudioOrVideo ? 'Audio/Video' : 'Image'} Upload Success:`, url);
                     return url;
                 } catch (e) {
                     console.error("Cloudinary upload failed:", e);
@@ -6772,13 +6797,26 @@
                         const path = `chat_bg/${currentUser}/${Date.now()}.jpg`;
                         const url = await uploadToStorage(blob, path);
                         vaultState.chatBg = url;
+                        try { localStorage.setItem('zk_chat_bg', url); } catch (err) {}
                         svDB();
                         const chatBody = document.getElementById('soul-chat-msgs');
-                        if (chatBody) chatBody.style.backgroundImage = `url(${url})`;
+                        if (chatBody) {
+                            chatBody.style.backgroundImage = `url(${url})`;
+                            chatBody.style.backgroundSize = 'cover';
+                            chatBody.style.backgroundPosition = 'center';
+                        }
                     } catch(e) { alert("Background upload failed"); }
                     finally { triggerGlobalLoading(false); }
                 };
                 inp.click();
+            };
+
+            window.clearChatBackground = function () {
+                delete vaultState.chatBg;
+                try { localStorage.removeItem('zk_chat_bg'); } catch (err) {}
+                svDB();
+                const chatBody = document.getElementById('soul-chat-msgs');
+                if (chatBody) chatBody.style.backgroundImage = 'none';
             };
 
             async function compressToBlob(file, maxW = 800, qual = 0.7) {
@@ -8082,7 +8120,9 @@
                 if (window.applyFontLocks) window.applyFontLocks();
                 applyFontLocks();
                 applySoulTheme();
-                const u = currentUser, isY = u === 'yossif';
+                const u = currentUser;
+                const sideVal = String((typeof currentSide !== 'undefined' ? currentSide : window.currentSide) || (typeof currentUserSession !== 'undefined' && currentUserSession && currentUserSession.side) || 'A').toUpperCase();
+                const isY = u === 'yossif' || (u !== 'marium' && sideVal === 'A');
 
                 // DYNAMIC HEADER UPDATE
                 const headerN = document.getElementById('ui-n');
@@ -8108,23 +8148,20 @@
 
                 // Update Coin Balance in Header
                 const coinsEl = document.getElementById('hdr-coins');
-                const coinsKey = u === 'yossif' ? 'coins_yossif' : 'coins_marium';
+                const coinsKey = isY ? 'coins_yossif' : 'coins_marium';
                 if (coinsEl) coinsEl.innerText = `🪙 ${vaultState[coinsKey] || 0}`;
 
-                // Update Settings Inputs
-                const inMName = document.getElementById('in-my-name');
-                const inSNick = document.getElementById('in-soul-nick');
-                const inMNick = document.getElementById('in-my-nick');
-                if (inMName) inMName.value = isY ? (vaultState.y_n || "") : (vaultState.m_n || "");
-                if (inSNick) inSNick.value = isY ? (vaultState.m_nick || "") : (vaultState.y_nick || "");
-                if (inMNick) inMNick.value = isY ? (vaultState.y_nick || "") : (vaultState.m_nick || "");
+                const extractedNames = (window.SanctuaryEngine && typeof SanctuaryEngine.extractPartnerNames === 'function')
+                    ? SanctuaryEngine.extractPartnerNames()
+                    : { A: 'Soul A', B: 'Soul B' };
 
-                const me_n = isY ? (vaultState.y_n || "Soulmate") : (vaultState.m_n || "Soulmate");
+                const me_n = isY ? (vaultState.y_n || extractedNames.A || "Partner A") : (vaultState.m_n || extractedNames.B || "Partner B");
                 const defImg = vaultState.p_theme === 'midnight-gold' || vaultState.p_theme === 'crimson-velvet' || vaultState.p_theme === 'noir-lux' ? SVG_GOLD : SVG_ROSE;
 
                 const me_img = isY ? (vaultState.y_img && vaultState.y_img !== '' ? vaultState.y_img : defImg) : (vaultState.m_img && vaultState.m_img !== '' ? vaultState.m_img : defImg);
-                const so_n = isY ? (vaultState.m_n || "Soulmate") : (vaultState.y_n || "Soulmate");
-                const so_nick = isY ? (vaultState.m_nick || "Beloved") : (vaultState.y_nick || "Beloved");
+                const so_n = isY ? (vaultState.m_n || extractedNames.B || "Partner B") : (vaultState.y_n || extractedNames.A || "Partner A");
+                const so_nick = isY ? (vaultState.m_nick || so_n || "Beloved") : (vaultState.y_nick || so_n || "Beloved");
+                const my_nick = isY ? (vaultState.y_nick || "") : (vaultState.m_nick || "");
                 const so_img = isY ? (vaultState.m_img && vaultState.m_img !== '' ? vaultState.m_img : defImg) : (vaultState.y_img && vaultState.y_img !== '' ? vaultState.y_img : defImg);
 
                 const msgAvatar = document.getElementById('msg-avatar');
@@ -8134,13 +8171,16 @@
                 if (msgName) msgName.innerText = so_nick;
 
                 const inMyName = document.getElementById('in-my-name');
-                if (inMyName) inMyName.value = me_n;
+                if (inMyName && document.activeElement !== inMyName) inMyName.value = me_n;
 
                 const myPre = document.getElementById('my-pre');
                 if (myPre) myPre.src = me_img;
 
                 const inSoulNick = document.getElementById('in-soul-nick');
-                if (inSoulNick) inSoulNick.value = so_nick;
+                if (inSoulNick && document.activeElement !== inSoulNick) inSoulNick.value = isY ? (vaultState.m_nick || "") : (vaultState.y_nick || "");
+
+                const inMyNick = document.getElementById('in-my-nick');
+                if (inMyNick && document.activeElement !== inMyNick) inMyNick.value = my_nick;
 
                 const soPre = document.getElementById('so-pre');
                 if (soPre) soPre.src = so_img;
@@ -8182,14 +8222,22 @@
                 }
             };
 
+            function formatVoiceDuration(seconds) {
+                const s = Math.max(0, Math.floor(seconds || 0));
+                const mins = Math.floor(s / 60);
+                const secs = s % 60;
+                return `${mins}:${secs.toString().padStart(2, '0')}`;
+            }
+
             window.playVoiceMsg = function (id, url) {
                 if (window.activeAudioId === id && window.activeAudio) {
+                    const icon = document.getElementById(`v-icon-${id}`);
                     if (!window.activeAudio.paused) {
                         window.activeAudio.pause();
-                        document.getElementById(`v-icon-${id}`).className = 'ri-play-fill text-2xl opacity-80';
+                        if (icon) icon.className = 'ri-play-fill text-2xl opacity-80';
                     } else {
-                        window.activeAudio.play();
-                        document.getElementById(`v-icon-${id}`).className = 'ri-pause-line text-2xl opacity-80';
+                        window.activeAudio.play().catch(err => console.warn('Voice resume error:', err));
+                        if (icon) icon.className = 'ri-pause-line text-2xl opacity-80';
                     }
                     return;
                 }
@@ -8212,15 +8260,14 @@
                 const prog = document.getElementById(`v-prog-${id}`);
                 const timeSpan = document.getElementById(`v-time-${id}`);
 
-                icon.className = 'ri-pause-line text-2xl opacity-80';
+                if (icon) icon.className = 'ri-pause-line text-2xl opacity-80';
 
                 window.activeAudio.addEventListener('timeupdate', () => {
-                    const perc = (window.activeAudio.currentTime / window.activeAudio.duration) * 100 || 0;
+                    if (!window.activeAudio) return;
+                    const dur = window.activeAudio.duration;
+                    const perc = (dur && isFinite(dur)) ? (window.activeAudio.currentTime / dur) * 100 : 0;
                     if (prog) prog.style.width = `${perc}%`;
-                    if (timeSpan) {
-                        const sec = Math.floor(window.activeAudio.currentTime);
-                        timeSpan.innerText = `0:${sec.toString().padStart(2, '0')}`;
-                    }
+                    if (timeSpan) timeSpan.innerText = formatVoiceDuration(window.activeAudio.currentTime);
                 });
 
                 window.activeAudio.addEventListener('ended', () => {
@@ -8231,13 +8278,64 @@
                     window.activeAudioId = null;
                 });
 
-                window.activeAudio.play();
+                window.activeAudio.addEventListener('error', () => {
+                    if (icon) icon.className = 'ri-play-fill text-2xl opacity-80';
+                    if (prog) prog.style.width = '0%';
+                    window.activeAudio = null;
+                    window.activeAudioId = null;
+                });
+
+                window.activeAudio.play().catch(err => {
+                    console.warn('Voice play blocked:', err);
+                    if (icon) icon.className = 'ri-play-fill text-2xl opacity-80';
+                });
+            };
+
+            function escapeChatHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function getChatSides() {
+                const sideVal = String((typeof currentSide !== 'undefined' ? currentSide : window.currentSide) || (typeof currentUserSession !== 'undefined' && currentUserSession && currentUserSession.side) || '').toUpperCase();
+                if (sideVal === 'A' || currentUser === 'yossif') return { mySide: 'A', partnerSide: 'B' };
+                return { mySide: 'B', partnerSide: 'A' };
+            }
+
+            function updateFbStatusBadge(connected) {
+                const badge = document.getElementById('fb-status-badge');
+                if (!badge) return;
+                if (connected) {
+                    badge.innerText = 'CONNECTED';
+                    badge.className = 'text-[9px] font-black bg-emerald-100 text-emerald-700 px-2.5 py-0.5 rounded-full';
+                } else {
+                    badge.innerText = 'OFFLINE';
+                    badge.className = 'text-[9px] font-black bg-red-100 text-red-600 px-2.5 py-0.5 rounded-full';
+                }
+            }
+
+            window.refreshChatConnection = function () {
+                const badge = document.getElementById('fb-status-badge');
+                if (badge) {
+                    badge.innerText = 'CHECKING...';
+                    badge.className = 'text-[9px] font-black bg-gray-100 text-gray-500 px-2.5 py-0.5 rounded-full';
+                }
+                try {
+                    if (window.firebaseData && typeof window.firebaseData.goOnline === 'function') window.firebaseData.goOnline();
+                    if (typeof firebase !== 'undefined' && firebase.database) firebase.database().goOnline();
+                } catch (err) { console.warn('goOnline error:', err); }
+                updateSoulUI();
+                listenChat();
             };
 
             // PRIVATE CHAT ENGINE 🛰️ (Advanced Media Support)
             let _chatListenerAttached = false;
+            let _chatStatusAttached = false;
             function listenChat() {
-                if (_chatListenerAttached) return;
                 // ✅ FIX 3: Guard against undefined uid before building Firebase path
                 const uid = SanctuaryEngine.getActiveUID();
                 if (!uid || uid === 'undefined' || uid === 'null') {
@@ -8246,29 +8344,61 @@
                 }
                 if (!chatMsgs) chatMsgs = document.getElementById('soul-chat-msgs');
                 if (!chatMsgs || !window.firebaseData) return;
+
+                if (!_chatStatusAttached) {
+                    _chatStatusAttached = true;
+                    const { partnerSide } = getChatSides();
+                    window.firebaseData.ref('.info/connected').on('value', snap => {
+                        updateFbStatusBadge(snap.val() === true);
+                    });
+                    window.firebaseData.ref(`users/${uid}/chat_status/${partnerSide}`).on('value', snap => {
+                        const st = snap.val() || {};
+                        const typingEl = document.getElementById('typing-indicator');
+                        const statusEl = document.getElementById('partner-status-ind');
+                        const isRecentTyping = st.typing === true && (!st.typingAt || (Date.now() - st.typingAt) < 12000);
+                        if (typingEl) {
+                            const pName = document.getElementById('msg-name')?.innerText || 'Partner';
+                            typingEl.innerText = `${pName} is typing...`;
+                            typingEl.classList.toggle('hidden', !isRecentTyping);
+                        }
+                        if (statusEl) {
+                            if (st.online === true) {
+                                statusEl.innerText = 'Online now';
+                            } else if (st.lastSeen) {
+                                const d = new Date(st.lastSeen);
+                                const hhmm = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                                statusEl.innerText = `Last seen: ${hhmm}`;
+                            }
+                        }
+                    });
+                }
+
+                if (_chatListenerAttached) return;
                 _chatListenerAttached = true;
                 onValue(ref(window.firebaseData, `users/${uid}/messages`), snap => {
                     chatMsgs.innerHTML = '';
                     snap.forEach(m => {
-                        const data = m.val();
+                        const data = m.val() || {};
                         const myId = currentUserSession.side || currentUserSession.id || currentUser;
-                        const isMe = data.user === myId || data.user === currentUser;
-                        const senderImg = (data.user === 'A' || data.user === 'yossif') ? (vaultState.y_img || SVG_GOLD) : (vaultState.m_img || SVG_GOLD);
+                        const { mySide } = getChatSides();
+                        const isMe = data.user === myId || data.user === currentUser || data.user === mySide;
 
                         const b = document.createElement('div');
                         b.className = `msg-bubble ${isMe ? 'msg-me' : 'msg-them'}`;
+                        const safeUrl = escapeChatHtml(data.url || '');
+                        const safeAt = escapeChatHtml(data.at || '');
 
                         let content = '';
                         if (data.type === 'image') {
-                            content = `<img src="${data.url}" loading="lazy" class="msg-img" onclick="window.open('${data.url}')">`;
+                            content = `<img src="${safeUrl}" loading="lazy" class="msg-img" onload="var cb=document.getElementById('soul-chat-msgs');if(cb)cb.scrollTop=cb.scrollHeight;" onclick="window.open('${safeUrl}', '_blank', 'noopener')">`;
                         } else if (data.type === 'video') {
-                            content = `<video src="${data.url}" controls playsinline preload="metadata" class="msg-img" style="max-height:300px;border-radius:15px;background:#000;"></video>`;
+                            content = `<video src="${safeUrl}" controls playsinline preload="metadata" class="msg-img" style="max-height:300px;border-radius:15px;background:#000;"></video>`;
                         } else if (data.type === 'audio') {
                             content = `
-                        <div class="flex items-center gap-2 w-[220px] cursor-pointer rounded-[20px] bg-white/20 backdrop-blur-sm md:backdrop-blur-sm pr-3 pl-1 py-1 relative overflow-hidden" onclick = "playVoiceMsg('${m.key}', '${data.url}')" >
-                            <div id="v-prog-${m.key}" class="absolute left-0 top-0 bottom-0 bg-white/30 transition-all duration-75 z-0" style="width: 0%"></div>
+                        <div class="flex items-center gap-2 w-[220px] max-w-full cursor-pointer rounded-[20px] bg-white/25 backdrop-blur-sm pr-3 pl-1 py-1 relative overflow-hidden" onclick="playVoiceMsg('${m.key}', '${safeUrl}')">
+                            <div id="v-prog-${m.key}" class="absolute left-0 top-0 bottom-0 bg-white/40 transition-all duration-75 z-0" style="width: 0%"></div>
                             <div class="relative z-10 flex items-center justify-between w-full" onclick="event.stopPropagation(); seekVoiceMsg(event, '${m.key}')">
-                                <i id="v-icon-${m.key}" class="ri-play-fill text-2xl opacity-80 cursor-pointer" onclick="event.stopPropagation(); playVoiceMsg('${m.key}', '${data.url}')"></i>
+                                <i id="v-icon-${m.key}" class="ri-play-fill text-2xl opacity-80 cursor-pointer" onclick="event.stopPropagation(); playVoiceMsg('${m.key}', '${safeUrl}')"></i>
                                 <div class="flex-1 flex items-center h-5 opacity-60 px-1 gap-[2px] cursor-pointer">
                                     <div class="w-[2px] h-2 bg-current rounded-full"></div>
                                     <div class="w-[2px] h-4 bg-current rounded-full"></div>
@@ -8279,15 +8409,14 @@
                                     <div class="w-[2px] h-4 bg-current rounded-full"></div>
                                     <div class="w-[2px] h-2 bg-current rounded-full"></div>
                                 </div>
-                                <span id="v-time-${m.key}" class="text-[10px] font-bold opacity-70 tracking-widest ml-1 w-6 text-right cursor-pointer">0:00</span>
-                                ${isMe ? '<i class="ri-arrow-up-line text-sm opacity-60 ml-1 font-black"></i>' : ''}
+                                <span id="v-time-${m.key}" class="text-[10px] font-bold opacity-70 tracking-widest ml-1 w-8 text-right cursor-pointer">0:00</span>
                             </div>
                         </div>`;
                         } else {
-                            content = `<div>${data.txt}</div>`;
+                            content = `<div style="word-break:break-word;overflow-wrap:anywhere;">${escapeChatHtml(data.txt).replace(/\n/g, '<br>')}</div>`;
                         }
 
-                        b.innerHTML = `${content}<div class="msg-time">${data.at}</div>`;
+                        b.innerHTML = `${content}<div class="msg-time">${safeAt}</div>`;
                         chatMsgs.appendChild(b);
                     });
                     chatMsgs.scrollTop = chatMsgs.scrollHeight;
@@ -8302,15 +8431,23 @@
                     console.warn('ZEKRA: postToChat skipped — no valid UID.');
                     return;
                 }
+                const { mySide } = getChatSides();
                 const msgRef = ref(window.firebaseData, `users/${uid}/messages`);
                 push(msgRef, {
-                    user: currentUserSession.side || currentUserSession.id || currentUser,
+                    user: currentUserSession.side || mySide || currentUser,
                     at: now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0'),
                     ...data
                 });
+                try {
+                    window.firebaseData.ref(`users/${uid}/chat_status/${mySide}`).update({
+                        typing: false,
+                        online: true,
+                        lastSeen: Date.now()
+                    });
+                } catch (e) {}
             }
 
-            // MEDIA UPLOADS (Image & Video Send)
+            // MEDIA UPLOADS (Image, Video & Audio Send)
             const imgBtn = document.getElementById('msg-img-btn');
             const fileIn = document.getElementById('msg-file-input');
             if (imgBtn && fileIn) {
@@ -8320,16 +8457,22 @@
                     if (!file) return;
                     triggerGlobalLoading(true);
                     try {
-                        // VIDEO: Skip compression, upload raw file direct to Cloudinary
+                        // VIDEO / AUDIO: Skip image compression, upload raw file to Cloudinary /video/upload
                         if (file.type.startsWith('video/')) {
-                            const path = `chat_media/${currentUser}/vid_${Date.now()}.mp4`;
-                            const url = await uploadToStorage(file, path);
+                            const ext = (file.name && file.name.split('.').pop()) || 'mp4';
+                            const path = `chat_media/${currentUser}/vid_${Date.now()}.${ext}`;
+                            const url = await uploadToStorage(file, path, 'video');
                             postToChat({ type: 'video', url: url });
+                        } else if (file.type.startsWith('audio/')) {
+                            const ext = (file.name && file.name.split('.').pop()) || 'mp3';
+                            const path = `chat_media/${currentUser}/aud_${Date.now()}.${ext}`;
+                            const url = await uploadToStorage(file, path, 'audio');
+                            postToChat({ type: 'audio', url: url });
                         } else {
                             // IMAGE: Compress then upload
                             const blob = await compressToBlob(file, 800, 0.7);
                             const path = `chat_media/${currentUser}/img_${Date.now()}.jpg`;
-                            const url = await uploadToStorage(blob, path);
+                            const url = await uploadToStorage(blob, path, 'image');
                             postToChat({ type: 'image', url: url });
                         }
                     } catch (err) {
@@ -8343,6 +8486,7 @@
             window.openSoulChat = function () {
                 if (!profileOverlay) profileOverlay = document.getElementById('profile-overlay');
                 if (!chatMsgs) chatMsgs = document.getElementById('soul-chat-msgs');
+                sPane = sPane || document.getElementById('soul-settings');
                 if (sPane) sPane.classList.remove('open');
                 updateSoulUI();
                 listenChat();
@@ -8353,7 +8497,17 @@
                 document.body.style.overflow = 'hidden';
                 document.body.style.top = '';
 
-                const savedChatBg = localStorage.getItem('zk_chat_bg') || vaultState.chatBg;
+                try {
+                    const uid = SanctuaryEngine.getActiveUID();
+                    if (uid && window.firebaseData) {
+                        const { mySide } = getChatSides();
+                        const stRef = window.firebaseData.ref(`users/${uid}/chat_status/${mySide}`);
+                        stRef.update({ online: true, typing: false, lastSeen: Date.now() });
+                        stRef.onDisconnect().update({ online: false, typing: false, lastSeen: Date.now() });
+                    }
+                } catch (e) {}
+
+                const savedChatBg = vaultState.chatBg || localStorage.getItem('zk_chat_bg');
                 if (savedChatBg && chatMsgs) {
                     chatMsgs.style.backgroundImage = `url(${savedChatBg})`;
                     chatMsgs.style.backgroundSize = 'cover';
@@ -8362,6 +8516,7 @@
 
                 const chatInput = document.getElementById('soul-chat-input');
                 setTimeout(() => {
+                    if (chatMsgs) chatMsgs.scrollTop = chatMsgs.scrollHeight;
                     if (chatInput) {
                         chatInput.focus({ preventScroll: true });
                         if (chatInput.setSelectionRange) chatInput.setSelectionRange(0, 0);
@@ -8372,23 +8527,50 @@
             const chatInput = document.getElementById('soul-chat-input');
             const actionBtn = document.getElementById('msg-action-btn');
             const actionIcon = document.getElementById('action-icon');
+            let _typingResetTimer = null;
+
+            function setMyTyping(isTyping) {
+                try {
+                    const uid = SanctuaryEngine.getActiveUID();
+                    if (!uid || !window.firebaseData) return;
+                    const { mySide } = getChatSides();
+                    window.firebaseData.ref(`users/${uid}/chat_status/${mySide}`).update({
+                        typing: !!isTyping,
+                        typingAt: Date.now(),
+                        online: true,
+                        lastSeen: Date.now()
+                    });
+                } catch (e) {}
+            }
 
             if (chatInput && actionBtn && actionIcon) {
             chatInput.addEventListener('input', () => {
-                if (chatInput.value.trim().length > 0) {
+                const hasText = chatInput.value.trim().length > 0;
+                if (hasText) {
                     actionIcon.className = 'ri-send-plane-fill';
                     actionBtn.style.background = 'var(--soul-accent, #ec4899)';
                     actionBtn.style.color = '#ffffff';
+                    setMyTyping(true);
+                    clearTimeout(_typingResetTimer);
+                    _typingResetTimer = setTimeout(() => setMyTyping(false), 2500);
                 } else {
                     actionIcon.className = 'ri-voiceprint-fill';
                     actionBtn.style.background = 'transparent';
                     actionBtn.style.color = '#6b7280';
+                    clearTimeout(_typingResetTimer);
+                    setMyTyping(false);
                 }
+            });
+
+            chatInput.addEventListener('blur', () => {
+                clearTimeout(_typingResetTimer);
+                setMyTyping(false);
             });
 
             // Allow sending with Enter key
             chatInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
+                    e.preventDefault();
                     const txt = chatInput.value.trim();
                     if (txt.length > 0) {
                         postToChat({ type: 'text', txt: txt });
@@ -8399,9 +8581,28 @@
             });
 
             // VOICE MESSAGES & SMART SEND LOGIC
-            let mediaRecorder, chunks = [];
-            let recordTimer, activeStream = null;
+            let mediaRecorder = null, chunks = [];
+            let recordTimer = null, activeStream = null;
+            let chosenMime = '';
             const wave = document.getElementById('msg-wave');
+
+            const getAudioExt = (mimeStr) => {
+                const m = (mimeStr || '').toLowerCase();
+                if (m.includes('mp4') || m.includes('m4a') || m.includes('aac')) return 'm4a';
+                if (m.includes('ogg') || m.includes('opus')) return 'ogg';
+                if (m.includes('wav')) return 'wav';
+                if (m.includes('mpeg') || m.includes('mp3')) return 'mp3';
+                return 'webm';
+            };
+
+            const cleanupRecording = () => {
+                actionBtn.classList.remove('msg-recording');
+                if (wave) wave.classList.remove('show');
+                if (activeStream) {
+                    activeStream.getTracks().forEach(t => t.stop());
+                    activeStream = null;
+                }
+            };
 
             actionBtn.onpointerdown = async (e) => {
                 e.preventDefault();
@@ -8414,58 +8615,73 @@
                     return;
                 }
 
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+                    alert("Voice recording is not supported in this browser.");
+                    return;
+                }
+
                 try {
+                    if (actionBtn.setPointerCapture && e.pointerId !== undefined) {
+                        try { actionBtn.setPointerCapture(e.pointerId); } catch (_) {}
+                    }
                     activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
                     recordTimer = setTimeout(() => {
-                        mediaRecorder = new MediaRecorder(activeStream);
-                        mediaRecorder.ondataavailable = ev => chunks.push(ev.data);
+                        if (!activeStream) return;
+                        chunks = [];
+                        const preferredTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/ogg'];
+                        chosenMime = (MediaRecorder.isTypeSupported && preferredTypes.find(t => MediaRecorder.isTypeSupported(t))) || '';
+                        mediaRecorder = chosenMime ? new MediaRecorder(activeStream, { mimeType: chosenMime }) : new MediaRecorder(activeStream);
+                        mediaRecorder.ondataavailable = ev => {
+                            if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+                        };
                         mediaRecorder.onstop = async () => {
-                            const blob = new Blob(chunks, { type: 'audio/webm' });
+                            const recordedChunks = chunks.slice();
                             chunks = [];
+                            const rawMime = (mediaRecorder && mediaRecorder.mimeType) || chosenMime || (recordedChunks[0] && recordedChunks[0].type) || 'audio/webm';
+                            const cleanMime = rawMime.split(';')[0].trim() || 'audio/webm';
+                            const blob = new Blob(recordedChunks, { type: cleanMime });
                             cleanupRecording();
+
+                            if (!blob.size || blob.size < 200) return;
 
                             triggerGlobalLoading(true);
                             try {
-                                const path = `chat_media/${currentUser}/voice_${Date.now()}.ogg`;
+                                const ext = getAudioExt(cleanMime);
+                                const path = `chat_media/${currentUser}/voice_${Date.now()}.${ext}`;
                                 const url = await uploadToStorage(blob, path, 'video');
                                 postToChat({ type: 'audio', url: url });
-                                triggerGlobalLoading(false);
-                            } catch (e) {
-                                console.error("Voice Upload Failed:", e);
+                            } catch (err) {
+                                console.error("Voice Upload Failed:", err);
                                 alert("Voice Sync Failed");
+                            } finally {
                                 triggerGlobalLoading(false);
                             }
                         };
-                        mediaRecorder.start();
+                        mediaRecorder.start(250);
                         actionBtn.classList.add('msg-recording');
                         if (wave) wave.classList.add('show');
                         if (navigator.vibrate) navigator.vibrate(50);
-                    }, 300);
-                } catch (e) { alert("Mic Access Denied"); }
-            };
-
-            const cleanupRecording = () => {
-                actionBtn.classList.remove('msg-recording');
-                if (wave) wave.classList.remove('show');
-                if (activeStream) {
-                    activeStream.getTracks().forEach(t => t.stop());
-                    activeStream = null;
+                    }, 250);
+                } catch (err) {
+                    cleanupRecording();
+                    alert("Mic Access Denied");
                 }
             };
 
             const stopMic = () => {
                 if (chatInput.value.trim().length > 0) return;
                 clearTimeout(recordTimer);
+                actionBtn.classList.remove('msg-recording');
+                if (wave) wave.classList.remove('show');
                 if (mediaRecorder && mediaRecorder.state === 'recording') {
                     mediaRecorder.stop();
-                    cleanupRecording();
                 } else {
                     cleanupRecording();
                 }
             };
 
             actionBtn.onpointerup = stopMic;
-            actionBtn.onpointerleave = stopMic;
+            actionBtn.onpointercancel = stopMic;
             }
 
             // PROFILE SETTINGS SYNC
@@ -8597,30 +8813,19 @@
             // Prevent context menu on touch devices for long-press chat trigger
             document.addEventListener('contextmenu', e => e.preventDefault());
 
+            profileOverlay = profileOverlay || document.getElementById('profile-overlay');
+            chatMsgs = chatMsgs || document.getElementById('soul-chat-msgs');
+            sPane = sPane || document.getElementById('soul-settings');
             const btnMsgSet = document.getElementById('btn-msg-set');
             if (btnMsgSet) {
                 btnMsgSet.onclick = () => {
-                    if (sPane) sPane.classList.toggle('open');
+                    sPane = sPane || document.getElementById('soul-settings');
+                    if (sPane) {
+                        updateSoulUI();
+                        sPane.classList.toggle('open');
+                    }
                 };
             }
-
-            window.changeChatBackground = function () {
-                const bgUrl = prompt("Enter an Image URL down below to set as Chat Background (leave blank to clear):");
-                if (bgUrl !== null) {
-                    const chatBody = document.getElementById('soul-chat-msgs');
-                    if (chatBody) {
-                        if (bgUrl.trim() !== '') {
-                            chatBody.style.backgroundImage = `url(${bgUrl.trim()})`;
-                            chatBody.style.backgroundSize = 'cover';
-                            chatBody.style.backgroundPosition = 'center';
-                            localStorage.setItem('zk_chat_bg', bgUrl.trim());
-                        } else {
-                            chatBody.style.backgroundImage = 'none';
-                            localStorage.removeItem('zk_chat_bg');
-                        }
-                    }
-                }
-            };
 
             if (profileOverlay) {
                 profileOverlay.onclick = e => {
@@ -8628,7 +8833,9 @@
                         profileOverlay.classList.remove('show');
                         document.body.classList.remove('chat-open', 'drawer-open', 'locked-full-overlay', 'scroll-locked');
                         document.body.style.overflow = '';
+                        sPane = sPane || document.getElementById('soul-settings');
                         if (sPane) sPane.classList.remove('open');
+                        if (typeof setMyTyping === 'function') setMyTyping(false);
                     }
                 };
             }
@@ -8636,15 +8843,19 @@
             const cProfile = document.getElementById('c-profile');
             if (cProfile) {
                 cProfile.onclick = () => {
+                    profileOverlay = profileOverlay || document.getElementById('profile-overlay');
                     if (profileOverlay) profileOverlay.classList.remove('show');
                     document.body.classList.remove('chat-open', 'drawer-open', 'locked-full-overlay', 'scroll-locked');
                     document.body.style.overflow = '';
+                    sPane = sPane || document.getElementById('soul-settings');
                     if (sPane) sPane.classList.remove('open');
+                    if (typeof setMyTyping === 'function') setMyTyping(false);
                 };
             }
 
             const cSoulSet = document.getElementById('c-soul-set');
             if (cSoulSet) cSoulSet.onclick = () => {
+                sPane = sPane || document.getElementById('soul-settings');
                 if (sPane) sPane.classList.remove('open');
             };
 
@@ -8793,7 +9004,7 @@
 
             window.closeAllOverlays = function () {
                 const overlays = [
-                    'profile-overlay', 'shop-overlay', 'sk-d', 'jn-d',
+                    'profile-overlay', 'soul-settings', 'shop-overlay', 'sk-d', 'jn-d',
                     'admin-panel', 'o-emg', 'recharge-modal'
                 ];
                 overlays.forEach(id => {
