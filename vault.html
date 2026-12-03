@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link
-    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Nunito:wght@400;600;800;900&family=Poppins:wght@400;500;600;700&family=Cairo:wght@700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Changa:wght@700;800&family=Tajawal:wght@700;900&family=Montserrat:wght@700;900&family=Pacifico&family=Quicksand:wght@500;700&family=Noto+Color+Emoji&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&family=Cairo:wght@600;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Changa:wght@700;800&family=Tajawal:wght@700;900&family=Montserrat:wght@600;700;800;900&family=Pacifico&family=Quicksand:wght@400;500;600;700&family=Indie+Flower&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Press+Start+2P&family=Inter:wght@400;500;600;700;800;900&family=Noto+Color+Emoji&display=swap"
     rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
 <script>
@@ -60,6 +60,21 @@
     };
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
+<script>
+    if (window.tailwind) {
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        quicksand: ['Quicksand', 'sans-serif']
+                    }
+                }
+            }
+        };
+    }
+</script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <!-- Firebase SDKs (Required for SanctuaryEngine v2.0) -->
@@ -90,7 +105,7 @@
             --cd: #FAF3E0;
             --rad: 45px;
             --blur: 8px;
-            --emoji-font: "Apple Color Emoji", "Segoe UI Emoji", "Twemoji Mozilla", "Noto Color Emoji", sans-serif;
+            --emoji-font: "Apple Color Emoji", "Segoe UI Emoji", "Twemoji Mozilla", "Noto Color Emoji";
         }
 
         /* V2 Watermark - Verification Marker */
@@ -98,6 +113,7 @@
             position: fixed;
             bottom: 20px;
             right: 20px;
+            font-family: 'Nunito', sans-serif;
             font-size: 14px;
             font-weight: 900;
             color: rgba(0, 0, 0, 0.08);
@@ -135,7 +151,7 @@
         background-attachment: fixed;
         background-size: cover;
         background-position: center;
-        font-family: 'Nunito', var(--emoji-font);
+        font-family: 'Nunito', sans-serif, var(--emoji-font);
         font-variant-emoji: emoji;
         height: 100dvh;
         overflow-x: hidden;
@@ -198,9 +214,8 @@
 
     /* ECONOMY FONTS CSS */
     .locked-font {
-        /* Unlocked during design phase */
+        /* Unlocked: preserve original configured font families */
         filter: none !important;
-        font-family: inherit !important;
         user-select: auto !important;
         pointer-events: auto !important;
     }
@@ -269,11 +284,11 @@
 
     /* Typography System (with unified iOS-first emoji fallback) */
     .f-ser, .font-playfair {
-        font-family: 'Playfair Display', var(--emoji-font), serif;
+        font-family: 'Playfair Display', serif, var(--emoji-font);
     }
 
     .f-pop {
-        font-family: 'Poppins', var(--emoji-font), sans-serif;
+        font-family: 'Poppins', sans-serif, var(--emoji-font);
     }
 
     .pink-bold {
@@ -282,35 +297,35 @@
     }
 
     .f-cur {
-        font-family: 'Dancing Script', var(--emoji-font), cursive;
+        font-family: 'Dancing Script', cursive, var(--emoji-font);
     }
 
     .f-nun {
-        font-family: 'Nunito', var(--emoji-font), sans-serif;
+        font-family: 'Nunito', sans-serif, var(--emoji-font);
     }
 
     .f-pix {
-        font-family: 'Press Start 2P', var(--emoji-font), system-ui;
+        font-family: 'Press Start 2P', system-ui, var(--emoji-font);
     }
 
     .f-qs, .font-quicksand {
-        font-family: 'Quicksand', var(--emoji-font), sans-serif;
+        font-family: 'Quicksand', sans-serif, var(--emoji-font);
     }
 
     .f-ms {
-        font-family: 'Montserrat', var(--emoji-font), sans-serif;
+        font-family: 'Montserrat', sans-serif, var(--emoji-font);
     }
 
     .f-amiri {
-        font-family: 'Amiri', var(--emoji-font), serif;
+        font-family: 'Amiri', serif, var(--emoji-font);
     }
 
     .f-lb {
-        font-family: 'Libre Baskerville', var(--emoji-font), serif;
+        font-family: 'Libre Baskerville', serif, var(--emoji-font);
     }
 
     .f-cairo {
-        font-family: 'Cairo', var(--emoji-font), sans-serif;
+        font-family: 'Cairo', sans-serif, var(--emoji-font);
     }
 
     button, input, textarea, select {
@@ -2995,47 +3010,50 @@
         100% {
             transform: translateY(100vh) scale(0.5) rotate(720deg);
             opacity: 0;
+        }
+    }
 
-            .animated-placeholder {
-                animation: pulseText 2s infinite;
-                background: linear-gradient(90deg, #FF7096, #ffb6c1, #FF7096);
-                background-size: 200% auto;
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                font-weight: 900;
-            }
+    .animated-placeholder {
+        animation: pulseText 2s infinite;
+        background: linear-gradient(90deg, #FF7096, #ffb6c1, #FF7096);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 900;
+    }
 
-            @keyframes pulseText {
-                0% {
-                    background-position: 0% center;
-                    transform: scale(1);
-                }
+    @keyframes pulseText {
+        0% {
+            background-position: 0% center;
+            transform: scale(1);
+        }
 
-                50% {
-                    background-position: 100% center;
-                    transform: scale(1.05);
-                }
+        50% {
+            background-position: 100% center;
+            transform: scale(1.05);
+        }
 
-                100% {
-                    background-position: 0% center;
-                    transform: scale(1);
-                }
-            }
+        100% {
+            background-position: 0% center;
+            transform: scale(1);
+        }
+    }
 
-            .media-placeholder {
-                border: 2px dashed #FF7096;
-                background: rgba(255, 112, 150, 0.05);
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                color: #FF7096;
-                border-radius: 32px;
-                min-height: 200px;
-                font-weight: bold;
-                padding: 20px;
-                text-align: center;
-            }
+    .media-placeholder {
+        border: 2px dashed #FF7096;
+        background: rgba(255, 112, 150, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #FF7096;
+        border-radius: 32px;
+        min-height: 200px;
+        font-weight: bold;
+        padding: 20px;
+        text-align: center;
+    }
 </style>
 <!-- MOBILE UI OPTIMIZATION FIXES -->
 <style>
@@ -4121,7 +4139,7 @@
             <i class="ri-heart-3-fill text-pink-500 text-sm drop-shadow-sm"></i>
         </div>
         <span class="f-nun font-black tracking-widest text-sm drop-shadow-sm uppercase"
-            style="color: var(--soul-accent, #ec4899);">zekra</span> <span class="bg-pink-500/10 text-pink-500 border border-pink-400/30 text-[9px] font-black px-1.5 py-0.5 rounded-full uppercase ml-1 tracking-wider">v2 ⚡</span>
+            style="color: var(--soul-accent, #ec4899);">zekra</span> <span class="f-nun bg-pink-500/10 text-pink-500 border border-pink-400/30 text-[9px] font-black px-1.5 py-0.5 rounded-full uppercase ml-1 tracking-wider">v2 ⚡</span>
     </div>
 
     <!-- Draggables -->
@@ -4238,12 +4256,12 @@
 
             <!-- 4. MEMORY GALLERY: Title, Tinder Stack -->
             <section class="s-box" data-k="gal" id="sec-gal">
-                <span class="text-[11px] text-center font-black text-pink-400 uppercase tracking-[0.2em] block mb-5">Our
+                <span class="f-nun text-[11px] text-center font-black text-pink-400 uppercase tracking-[0.2em] block mb-5">Our
                     Favorite Moments</span>
                 <div class="deck" id="swipe-c"></div>
                 <!-- Swipe hint -->
                 <div class="flex justify-center mt-6">
-                    <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest md:animate-pulse">Swipe <i
+                    <p class="f-nun text-[10px] text-gray-400 font-bold uppercase tracking-widest md:animate-pulse">Swipe <i
                             class="ri-arrow-left-right-line"></i> Photos</p>
                 </div>
             </section>
@@ -4254,18 +4272,18 @@
                     <!-- Left: Daily Msg -->
                     <div class="g-card p-6 flex flex-col justify-center text-center">
                         <span
-                            class="text-[9px] font-black text-pink-400 uppercase tracking-widest block mb-2 opacity-80">Daily
+                            class="f-nun text-[9px] font-black text-pink-400 uppercase tracking-widest block mb-2 opacity-80">Daily
                             Msg</span>
                         <p id="ui-dm" class="text-[15px] font-bold text-gray-800 leading-snug f-cur">You make my heart
                             smile perfectly ❤️</p>
                     </div>
                     <!-- Right: Days Counter (Calculated Live) -->
                     <div class="g-card p-6 flex flex-col items-center justify-center text-center">
-                        <span class="text-[9px] font-black text-gray-400 tracking-[0.1em] uppercase block mb-1">Days
+                        <span class="f-nun text-[9px] font-black text-gray-400 tracking-[0.1em] uppercase block mb-1">Days
                             Together</span>
                         <!-- Massive Red Number -->
                         <h2 id="ui-day"
-                            class="font-black text-[54px] leading-none text-red-500 tracking-tighter drop-shadow-sm">0
+                            class="f-nun font-black text-[54px] leading-none text-red-500 tracking-tighter drop-shadow-sm">0
                         </h2>
                     </div>
                 </div>
@@ -5866,7 +5884,7 @@
                 ig: "#", tk: "#", sp: "#", color: "#FF7096", float: "https://via.placeholder.com/100x100/FF7096/FFFFFF?text=Logo", bg: "#FCE4EC", dim: false, pixel: true,
                 c1t: "Our First Date", c1s: "October 10, 2024 ♡", c1b: "", c1f: "'Montserrat'",
                 c2t: "Admin Card 2", c2s: "Coming soon... 🌸", c2b: "",
-                userNameFont: "'Nunito'", longMessage: "", bigFont: "'Nunito'",
+                userNameFont: "'Nunito'", longMessage: "", bigFont: "'Poppins'",
                 moodImg: "https://via.placeholder.com/150x100/FF7096/FFFFFF?text=Mood", moodReasons: "De7ketek | Lama bet5a_fy 3alya", moodFont: "'Indie Flower'",
                 lyrics: "I love you forever...", title: "Memory Song", artist: "Artist", art: "https://via.placeholder.com/100x100/FF7096/FFFFFF?text=Art",
                 spotifyStyle: "spot-style-1",
@@ -5975,12 +5993,11 @@
                     const elN = document.getElementById('ui-n');
                     if (elN) elN.style.fontFamily = fontVal;
                 } else if (vaultKey === 'bigFont') {
+                    vaultState.bigFontCustom = true;
                     const elMsg = document.getElementById('ui-msg');
                     if (elMsg) elMsg.style.fontFamily = fontVal;
                     const wInput = document.getElementById('welcome-msg-input');
                     if (wInput) wInput.style.fontFamily = fontVal;
-                    const elStory = document.getElementById('ui-story-text');
-                    if (elStory) elStory.style.fontFamily = fontVal;
                 } else if (targetElId) {
                     const el = document.getElementById(targetElId);
                     if (el) el.style.fontFamily = fontVal;
@@ -6402,7 +6419,7 @@
                     const uiMsg = document.querySelector('header p');
                     if (uiMsg) {
                         uiMsg.innerHTML = vaultState.w || "story!";
-                        uiMsg.style.fontFamily = vaultState.bigFont || "'Dancing Script'";
+                        uiMsg.style.fontFamily = "'Dancing Script', cursive";
                     }
 
                     const uiCat = document.getElementById('ui-cat');
@@ -8373,47 +8390,36 @@
                 r.setProperty('--soul-audio-inv', (t.text === '#fff' ? '1' : '0'));
             }
 
-            // --- FONT LOCKS SYSTEM ---
+            // --- FONT SYSTEM (Original Design Typography Preserved) ---
             function applyFontLocks() {
-                const lockTarget = (selector, key, unlockedFont) => {
-                    const els = document.querySelectorAll(selector);
-                    els.forEach(el => {
-                        if ((vaultState.ownedItems && vaultState.ownedItems[key]) || SanctuaryEngine.isMaster()) {
-                            el.classList.remove('locked-font');
-                            el.style.fontFamily = unlockedFont;
-                        } else {
-                            el.classList.add('locked-font');
-                            // ★ FIX: Use vaultState font values instead of forcing Arial
-                            //   This ensures the Name (ui-n) and Message (ui-msg) elements
-                            //   still get their configured fonts even if not "purchased"
-                            el.style.fontFamily = "'Nunito', sans-serif";
-                        }
-                    });
-                };
+                document.querySelectorAll('.locked-font').forEach(el => el.classList.remove('locked-font'));
 
-                // Map logical keys to DOM selectors with PREMIUM FONT VARIETY
-                lockTarget('#ui-msg', 'font_welcomeMessage', "'Dancing Script'");
-                lockTarget('#ui-story-text', 'font_storeWord', "'Cairo'");
-                lockTarget('#ui-n', 'font_ourNames', "'Pacifico'");
-                lockTarget('#ui-note-title', 'font_noteSection', "'Playfair Display'");
-                lockTarget('#o-emg h2', 'font_whyYouMad', "'Montserrat'");
-                lockTarget('.jn-txt, .greeting-msg', 'font_bodyText', "'Indie Flower'");
-
-                // ★ FIX: After lockTarget runs, re-apply vaultState font values to Name and Message
-                //   This ensures the user's selected fonts are always shown regardless of purchase status
                 const nameEl = document.getElementById('ui-n');
                 const msgEl = document.getElementById('ui-msg');
                 const storyEl = document.getElementById('ui-story-text');
-                
-                if (nameEl && vaultState.userNameFont) {
-                    nameEl.style.fontFamily = vaultState.userNameFont;
+                const noteTitleEl = document.getElementById('ui-note-title');
+                const emgTitleEl = document.querySelector('#o-emg h2');
+
+                if (nameEl) {
+                    nameEl.style.fontFamily = vaultState.userNameFont || "'Nunito', sans-serif";
                 }
-                if (msgEl && vaultState.bigFont) {
-                    msgEl.style.fontFamily = vaultState.bigFont;
+                if (storyEl) {
+                    // Always preserve the original cursive Dancing Script style for the header subtitle ("story!")
+                    storyEl.style.fontFamily = "'Dancing Script', cursive";
                 }
-                if (storyEl && vaultState.bigFont) {
-                    storyEl.style.fontFamily = vaultState.bigFont;
+                if (msgEl) {
+                    const useCustomMsgFont = vaultState.bigFont && (vaultState.bigFontCustom || vaultState.bigFont !== "'Nunito'");
+                    msgEl.style.fontFamily = useCustomMsgFont ? vaultState.bigFont : "'Poppins', sans-serif";
                 }
+                if (noteTitleEl) {
+                    noteTitleEl.style.fontFamily = "'Dancing Script', cursive";
+                }
+                if (emgTitleEl) {
+                    emgTitleEl.style.fontFamily = "'Montserrat', sans-serif";
+                }
+                document.querySelectorAll('.jn-txt, .greeting-msg').forEach(el => {
+                    el.style.fontFamily = "'Indie Flower', cursive";
+                });
             }
 
             function updateSoulUI() {

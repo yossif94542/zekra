@@ -1255,11 +1255,9 @@ Engine.applyFontToNameAndMessages = function(fontNameFamily, fontMsgFamily) {
     const famMsg = Engine.normalizeFontFamily(fontMsgFamily);
 
     const nameEl = document.getElementById('ui-n');
-    const storyEl = document.getElementById('ui-story-text');
     const msgEl = document.getElementById('ui-msg');
 
     if (nameEl) nameEl.style.fontFamily = famName;
-    if (storyEl) storyEl.style.fontFamily = famMsg;
     if (msgEl) msgEl.style.fontFamily = famMsg;
 };
 

@@ -73,9 +73,8 @@
 
     /* ECONOMY FONTS CSS */
     .locked-font {
-        /* Unlocked during design phase */
+        /* Unlocked: preserve original configured font families */
         filter: none !important;
-        font-family: inherit !important;
         user-select: auto !important;
         pointer-events: auto !important;
     }
