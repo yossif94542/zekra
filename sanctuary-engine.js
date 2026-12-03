@@ -598,30 +598,81 @@
             return true;
         }
 
+        static _cleanPartnerName(val) {
+            if (!val) return '';
+            const s = String(val).trim();
+            if (!s) return '';
+            const low = s.toLowerCase();
+            if (/^(parent\s*[ab]|partner\s*[ab]?|soulmate|soulmates|vault|guest|user|undefined|null)$/.test(low)) return '';
+            return s;
+        }
+
+        static extractPartnerNames(vaultNode, fallbackUid = '') {
+            const v = vaultNode || {};
+            const s = v.settings || {};
+            const auth = s.dualAuth || {};
+            const idn = v.identity || {};
+            const d = v.data || {};
+            const cfg = v.config || {};
+
+            let p1 = Engine._cleanPartnerName(idn.parentA)
+                || Engine._cleanPartnerName(auth.a_u)
+                || Engine._cleanPartnerName(s.partnerA)
+                || Engine._cleanPartnerName(d.parentA_name)
+                || Engine._cleanPartnerName(d.y_n);
+
+            let p2 = Engine._cleanPartnerName(idn.parentB)
+                || Engine._cleanPartnerName(auth.b_u)
+                || Engine._cleanPartnerName(s.partnerB)
+                || Engine._cleanPartnerName(d.parentB_name)
+                || Engine._cleanPartnerName(d.m_n);
+
+            const titleRaw = idn.mainTitle || cfg.mainTitle || d.n || s.partnerName || '';
+            if ((!p1 || !p2) && titleRaw) {
+                const parts = String(titleRaw).split(/\s*(?:&|♥|♡|\+|\band\b|و)\s*/i).map(Engine._cleanPartnerName).filter(Boolean);
+                if (!p1 && parts[0]) p1 = parts[0];
+                if (!p2 && parts[1]) p2 = parts[1];
+            }
+
+            if (!p1 && fallbackUid) {
+                const fbParts = String(fallbackUid).split(/\s*(?:&|\+)\s*/).map(Engine._cleanPartnerName).filter(Boolean);
+                if (fbParts[0]) p1 = fbParts[0];
+                if (!p2 && fbParts[1]) p2 = fbParts[1];
+            }
+
+            return {
+                p1: p1 || 'حبيبي',
+                p2: p2 || 'توأم الروح'
+            };
+        }
+
         static async initSystem() {
             const user = Engine.getCurrentUser();
             if (!user || user.role === 'master') return { partnerName: "Master HQ", p1: "Master", p2: "Admin", locked: false };
             try {
-                const snap = await firebase.database().ref(`users/${user.id}/settings`).once('value');
-                const s = snap.val() || {};
+                const snap = await firebase.database().ref(`users/${user.id}`).once('value');
+                const vaultNode = snap.val() || {};
+                const s = vaultNode.settings || {};
+                const names = Engine.extractPartnerNames(vaultNode, user.id);
                 return { 
-                    partnerName: s.partnerName || "Soulmates", 
-                    p1: s.partnerA || user.id, 
-                    p2: s.partnerB || "Partner B", 
+                    partnerName: s.partnerName || `${names.p1} & ${names.p2}`, 
+                    p1: names.p1, 
+                    p2: names.p2, 
                     locked: !!s.locked 
                 };
             } catch (e) { 
                 console.debug("initSystem: settings read skipped (no permission or offline)"); 
-                return { partnerName: "Soulmates", p1: "Partner A", p2: "Partner B", locked: false }; 
+                return { partnerName: "Soulmates", p1: "حبيبي", p2: "توأم الروح", locked: false }; 
             }
         }
 
         static async getPartnerData() {
             const user = Engine.getCurrentUser();
-            if (!user) return { me: "Guest", partner: "Partner" };
+            if (!user) return { me: "Guest", partner: "توأم الروح" };
             const data = await Engine.initSystem();
-            const isP1 = user.id.toLowerCase() === data.p1.toLowerCase();
-            return { me: isP1 ? data.p1 : data.p2, partner: isP1 ? data.p2 : data.p1 };
+            const side = (user.side || '').toUpperCase();
+            const isP1 = side ? (side === 'A') : (user.id.toLowerCase() === String(data.p1 || '').toLowerCase());
+            return { me: isP1 ? data.p1 : data.p2, partner: isP1 ? data.p2 : data.p1, p1: data.p1, p2: data.p2 };
         }
 
         static async getCards() {
