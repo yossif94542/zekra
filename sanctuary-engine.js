@@ -641,8 +641,8 @@
             }
 
             return {
-                p1: p1 || 'حبيبي',
-                p2: p2 || 'توأم الروح'
+                p1: p1 || 'My Love',
+                p2: p2 || 'Beloved'
             };
         }
 
@@ -662,13 +662,13 @@
                 };
             } catch (e) { 
                 console.debug("initSystem: settings read skipped (no permission or offline)"); 
-                return { partnerName: "Soulmates", p1: "حبيبي", p2: "توأم الروح", locked: false }; 
+                return { partnerName: "Soulmates", p1: "My Love", p2: "Beloved", locked: false }; 
             }
         }
 
         static async getPartnerData() {
             const user = Engine.getCurrentUser();
-            if (!user) return { me: "Guest", partner: "توأم الروح" };
+            if (!user) return { me: "Guest", partner: "Beloved" };
             const data = await Engine.initSystem();
             const side = (user.side || '').toUpperCase();
             const isP1 = side ? (side === 'A') : (user.id.toLowerCase() === String(data.p1 || '').toLowerCase());

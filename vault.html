@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link
-    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Nunito:wght@400;600;800;900&family=Poppins:wght@400;500;600;700&family=Cairo:wght@700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Changa:wght@700;800&family=Tajawal:wght@700;900&family=Montserrat:wght@700;900&family=Pacifico&family=Quicksand:wght@500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Nunito:wght@400;600;800;900&family=Poppins:wght@400;500;600;700&family=Cairo:wght@700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Changa:wght@700;800&family=Tajawal:wght@700;900&family=Montserrat:wght@700;900&family=Pacifico&family=Quicksand:wght@500;700&family=Noto+Color+Emoji&display=swap"
     rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
 <script>
@@ -90,6 +90,7 @@
             --cd: #FAF3E0;
             --rad: 45px;
             --blur: 8px;
+            --emoji-font: "Apple Color Emoji", "Segoe UI Emoji", "Twemoji Mozilla", "Noto Color Emoji", sans-serif;
         }
 
         /* V2 Watermark - Verification Marker */
@@ -134,7 +135,8 @@
         background-attachment: fixed;
         background-size: cover;
         background-position: center;
-        font-family: 'Nunito', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+        font-family: 'Nunito', var(--emoji-font);
+        font-variant-emoji: emoji;
         height: 100dvh;
         overflow-x: hidden;
         touch-action: manipulation;
@@ -255,19 +257,19 @@
         display: none !important;
     }
 
-    /* Enforce Apple Emoji cross-platform precedence */
+    /* Enforce Apple / iOS-style Emoji cross-platform precedence */
     @font-face {
         font-family: "Apple Color Emoji";
         src: local("Apple Color Emoji");
     }
 
-    /* Typography System */
-    .f-ser {
-        font-family: 'Playfair Display', serif;
+    /* Typography System (with unified iOS-first emoji fallback) */
+    .f-ser, .font-playfair {
+        font-family: 'Playfair Display', var(--emoji-font), serif;
     }
 
     .f-pop {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Poppins', var(--emoji-font), sans-serif;
     }
 
     .pink-bold {
@@ -276,35 +278,39 @@
     }
 
     .f-cur {
-        font-family: 'Dancing Script', cursive;
+        font-family: 'Dancing Script', var(--emoji-font), cursive;
     }
 
     .f-nun {
-        font-family: 'Nunito', sans-serif;
+        font-family: 'Nunito', var(--emoji-font), sans-serif;
     }
 
     .f-pix {
-        font-family: 'Press Start 2P', system-ui;
+        font-family: 'Press Start 2P', var(--emoji-font), system-ui;
     }
 
-    .f-qs {
-        font-family: 'Quicksand', sans-serif;
+    .f-qs, .font-quicksand {
+        font-family: 'Quicksand', var(--emoji-font), sans-serif;
     }
 
     .f-ms {
-        font-family: 'Montserrat', sans-serif;
+        font-family: 'Montserrat', var(--emoji-font), sans-serif;
     }
 
     .f-amiri {
-        font-family: 'Amiri', serif;
+        font-family: 'Amiri', var(--emoji-font), serif;
     }
 
     .f-lb {
-        font-family: 'Libre Baskerville', serif;
+        font-family: 'Libre Baskerville', var(--emoji-font), serif;
     }
 
     .f-cairo {
-        font-family: 'Cairo', sans-serif;
+        font-family: 'Cairo', var(--emoji-font), sans-serif;
+    }
+
+    button, input, textarea, select {
+        font-variant-emoji: emoji;
     }
 
     /* Structural Classes */
@@ -313,7 +319,7 @@
         backdrop-filter: blur(var(--blur)) !important;
         border-radius: var(--rad) !important;
         border: 1px solid rgba(255, 255, 255, 0.6);
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        box-shadow: none;
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
@@ -324,7 +330,7 @@
         backdrop-filter: blur(var(--blur)) !important;
         border-radius: var(--rad) !important;
         border: 1px solid rgba(255, 255, 255, 0.6);
-        box-shadow: 0 10px 30px rgba(236, 72, 153, 0.1);
+        box-shadow: none;
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
@@ -470,12 +476,12 @@
             background-image: none !important;
         }
         #smart-player-container {
-            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.08) !important;
+            box-shadow: none !important;
             backdrop-filter: blur(8px) !important;
             -webkit-backdrop-filter: blur(8px) !important;
         }
         .deck .scard {
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06) !important;
+            box-shadow: none !important;
         }
         .s-box, #sec-stt, #sec-qts {
             overflow-x: hidden !important;
@@ -793,7 +799,7 @@
         transform: translate3d(0, 0, 0);
         -webkit-backface-visibility: hidden;
         backface-visibility: hidden;
-        box-shadow: var(--card-shadow, 0 10px 25px rgba(0, 0, 0, 0.08));
+        box-shadow: none;
         transform-origin: 50% 100%;
         transition: var(--card-transition, transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1));
         cursor: grab;
@@ -3220,6 +3226,33 @@
         transform: translateY(5px);
     }
 
+    /* Hide wide/distracting background shadows around cards & icons */
+    #app-v .g-card,
+    #app-v .g-pink,
+    #smart-player-container,
+    #lyrics-display,
+    .deck .scard,
+    #our-next-memory-card,
+    #wal-c1,
+    #nav-logo-icon,
+    #zekra-logo > span,
+    #cat-w,
+    #cat-w > div,
+    #sk-h,
+    .bottom-nav-bar,
+    #app-v button,
+    #app-v i,
+    #app-v .drop-shadow-sm,
+    #app-v .drop-shadow-md,
+    #app-v .shadow-sm,
+    #app-v .shadow-md,
+    #app-v .shadow-lg,
+    #app-v .shadow-xl,
+    #app-v .shadow-2xl {
+        box-shadow: none !important;
+        filter: none !important;
+    }
+
     /* ============================================================
        ZEKRA v2 DECOR CLEAN-UP FIXES
        ------------------------------------------------------------
@@ -4101,9 +4134,9 @@
 
     <!-- Draggables -->
     <div id="cat-w" class="f-drag pulse bg-white active:scale-95 transition-transform cursor-pointer"
-        style="top:120px;right:20px;width:70px;height:70px;border-radius:50%;border:4px solid white;box-shadow:0 10px 30px rgba(236,72,153,0.3);">
+        style="top:120px;right:20px;width:70px;height:70px;border-radius:50%;border:4px solid white;">
         <div
-            class="absolute -top-12 -right-2 bg-white px-4 py-2 rounded-2xl shadow-[0_5px_15px_rgba(0,0,0,0.08)] whitespace-nowrap font-bold text-[13px] text-pink-500 border border-pink-50">
+            class="absolute -top-12 -right-2 bg-white px-4 py-2 rounded-2xl whitespace-nowrap font-bold text-[13px] text-pink-500 border border-pink-50">
             Our Journey 🎯
             <div
                 class="absolute -bottom-2 right-6 w-4 h-4 bg-white transform rotate-45 border-b border-r border-pink-50">
@@ -4119,7 +4152,7 @@
             <div id="global-broadcast-banner" style="display:none;"></div>
 
 <div id="sk-h"
-        class="fixed top-[40%] -right-2 w-12 h-16 bg-white rounded-l-[30px] shadow-[-5px_0_15px_rgba(0,0,0,0.05)] cursor-pointer flex items-center justify-center z-[1000] border border-pink-100">
+        class="fixed top-[40%] -right-2 w-12 h-16 bg-white rounded-l-[30px] cursor-pointer flex items-center justify-center z-[1000] border border-pink-100">
         <i class="ri-pencil-ruler-2-fill text-pink-400 ml-1"></i>
     </div>
 
@@ -4130,7 +4163,7 @@
         <!-- 1. HEADER: Massive Bold Title Centered -->
                 <header class="text-center w-full relative mb-10 mt-10">
             <h1 id="ui-n" onclick="editTopContent('n')"
-                class="f-nun text-[68px] font-black tracking-tighter text-[#1e293b] leading-[0.9] drop-shadow-sm master-editable">Zekra Vault</h1>
+                class="f-nun text-[68px] font-black tracking-tighter text-[#1e293b] leading-[0.9] master-editable">Zekra Vault</h1>
             <p id="ui-story-text" onclick="editTopContent('w')"
                 class="f-cur text-[48px] text-pink-400 mt-3 leading-none relative z-10 master-editable">story!</p>
         </header>
@@ -4138,8 +4171,8 @@
         <!-- 2. MAIN MESSAGE (Franco): Clean text on pink background + Single Emoji Story Switch -->
         <section class="w-[85%] mx-auto mb-16 text-center" id="sec-story">
             <div class="flex items-center justify-center mb-3">
-                <button type="button" id="btn-story-switch" data-zk="toggleStorySide" title="التبديل بين رسالتي ورسالتها"
-                    class="relative z-20 cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/75 hover:bg-pink-50 border border-pink-200/60 text-pink-500 text-[11px] font-bold font-quicksand shadow-2xs active:scale-95 transition-all"
+                <button type="button" id="btn-story-switch" data-zk="toggleStorySide" title="Switch story"
+                    class="relative z-20 cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/75 hover:bg-pink-50 border border-pink-200/60 text-pink-500 text-[11px] font-bold font-quicksand active:scale-95 transition-all"
                     style="min-height: 28px; min-width: 28px;">
                     <span id="story-switch-emoji" class="text-sm leading-none pointer-events-none">💞</span>
                     <span id="story-owner-name" class="pointer-events-none">...</span>
@@ -11052,8 +11085,8 @@
             </div>
 
             <div class="mb-5">
-                <label for="story-editor-input" class="text-[11px] font-bold text-pink-500 block mb-2 font-quicksand" id="story-editor-hint">رسالتك الخاصة:</label>
-                <textarea id="story-editor-input" rows="5" placeholder="اكتب رسالتك من القلب... 💕"
+                <label for="story-editor-input" class="text-[11px] font-bold text-pink-500 block mb-2 font-quicksand" id="story-editor-hint">Your message:</label>
+                <textarea id="story-editor-input" rows="5" placeholder="Write your story from the heart... 💕"
                     class="w-full bg-gray-50 border border-gray-200 rounded-2xl p-3 text-xs font-bold text-gray-800 outline-none focus:border-pink-400 font-quicksand text-left"></textarea>
             </div>
 
@@ -11295,8 +11328,8 @@
                 if (!b && parts[1]) b = parts[1];
             }
 
-            if (!a) a = cleanStoryName(window.__zkPartnerNames && window.__zkPartnerNames.a) || cleanStoryName(vs.parentA_name) || cleanStoryName(vs.y_n) || 'حبيبي';
-            if (!b) b = cleanStoryName(window.__zkPartnerNames && window.__zkPartnerNames.b) || cleanStoryName(vs.parentB_name) || cleanStoryName(vs.m_n) || 'توأم الروح';
+            if (!a) a = cleanStoryName(window.__zkPartnerNames && window.__zkPartnerNames.a) || cleanStoryName(vs.parentA_name) || cleanStoryName(vs.y_n) || 'My Love';
+            if (!b) b = cleanStoryName(window.__zkPartnerNames && window.__zkPartnerNames.b) || cleanStoryName(vs.parentB_name) || cleanStoryName(vs.m_n) || 'Beloved';
 
             return { a, b };
         }
@@ -11350,7 +11383,7 @@
             if (switchEmojiEl) switchEmojiEl.innerText = activeStorySide === 'A' ? '👦' : '👧';
             if (ownerNameEl) ownerNameEl.innerText = activeAuthorName;
             if (switchBtn) {
-                switchBtn.setAttribute('title', `التبديل إلى ${partnerTargetName}`);
+                switchBtn.setAttribute('title', `Switch to ${partnerTargetName}`);
             }
 
             if (msgEl) {
@@ -11359,8 +11392,8 @@
 
                 if (!shownText || !shownText.trim()) {
                     const emptyHint = isMine
-                        ? 'اضغط مرتين هنا لكتابة قصتك... ✨'
-                        : `لم يكتب ${activeAuthorName} قصته بعد 💕`;
+                        ? 'Double-click here to write your story... ✨'
+                        : `${activeAuthorName} hasn't written their story yet 💕`;
                     msgEl.innerHTML = `<span class="opacity-60 italic">${emptyHint}</span>`;
                 } else {
                     msgEl.innerHTML = (typeof window.parseStoryText === 'function') ? window.parseStoryText(shownText) : shownText;
@@ -11368,7 +11401,7 @@
 
                 if (isMine) {
                     msgEl.classList.add('cursor-pointer');
-                    msgEl.setAttribute('title', 'اضغط مرتين لتعديل قصتك');
+                    msgEl.setAttribute('title', 'Double-click to edit your story');
                     msgEl.ondblclick = (ev) => {
                         ev.preventDefault();
                         window.openStoryEditor();
@@ -11432,8 +11465,8 @@
             const partnerName = mySide === 'A' ? b : a;
             const titleEl = document.getElementById('story-editor-title');
             const hintEl = document.getElementById('story-editor-hint');
-            if (titleEl) titleEl.innerText = `تعديل قصة ${myName} ✍️`;
-            if (hintEl) hintEl.innerText = `رسالتك إلى ${partnerName}:`;
+            if (titleEl) titleEl.innerText = `${myName}'s Story ✍️`;
+            if (hintEl) hintEl.innerText = `Your message to ${partnerName}:`;
 
             const inp = document.getElementById('story-editor-input');
             const fallbackA = (window.vaultState && (window.vaultState.longMessage || window.vaultState.dm_large)) || '';
