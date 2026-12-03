@@ -38,10 +38,12 @@
         static isMaster() {
             if (Engine.EMERGENCY_RESET) return true;
             try {
+                const local = Engine.getCurrentUser();
+                if (local) {
+                    return local.role === 'master' || local.id === Engine.MASTER_USERNAME.toLowerCase();
+                }
                 const user = firebase.auth().currentUser;
                 if (user && user.email === Engine.MASTER_EMAIL) return true;
-                const local = Engine.getCurrentUser();
-                if (local && (local.role === 'master' || local.id === Engine.MASTER_USERNAME.toLowerCase())) return true;
                 return false;
             } catch (e) { return false; }
         }
@@ -103,37 +105,95 @@
             return `zekra_${clean.slice(0, 32)}@zekra.app`;
         }
 
+        static _waitForInitialAuth(timeoutMs = 1500) {
+            return new Promise((resolve) => {
+                try {
+                    const cur = firebase.auth().currentUser;
+                    if (cur) return resolve(cur);
+                    let done = false;
+                    let unsub = null;
+                    const timer = setTimeout(() => {
+                        if (!done) {
+                            done = true;
+                            if (typeof unsub === 'function') unsub();
+                            resolve(firebase.auth().currentUser || null);
+                        }
+                    }, timeoutMs);
+                    unsub = firebase.auth().onAuthStateChanged((u) => {
+                        if (!done) {
+                            done = true;
+                            clearTimeout(timer);
+                            if (typeof unsub === 'function') unsub();
+                            resolve(u || null);
+                        }
+                    });
+                } catch (e) {
+                    resolve(null);
+                }
+            });
+        }
+
         /**
          * Guarantees that firebase.auth().currentUser is not null before reading RTDB.
          * Satisfies Firebase Realtime Database rules where .read: auth != null.
          */
         static async ensureAuth(vaultId) {
-            try {
-                if (firebase.auth().currentUser) {
-                    return firebase.auth().currentUser;
-                }
-                const session = Engine.getCurrentUser();
-                // 1. Try credentials from session
-                if (session && session.authEmail && session.authPass) {
-                    try {
-                        const cred = await firebase.auth().signInWithEmailAndPassword(session.authEmail, session.authPass);
-                        if (cred && cred.user) return cred.user;
-                    } catch (e) {}
-                }
-                // 2. Try anonymous sign-in
-                try {
-                    const anon = await firebase.auth().signInAnonymously();
-                    if (anon && anon.user) return anon.user;
-                } catch (e) {}
-                // 3. Fallback to Master account to guarantee database read access
-                try {
-                    const masterCred = await firebase.auth().signInWithEmailAndPassword(Engine.MASTER_EMAIL, Engine.MASTER_PASSWORD);
-                    if (masterCred && masterCred.user) return masterCred.user;
-                } catch (e) {}
-            } catch (err) {
-                console.warn("ensureAuth note:", err);
+            if (firebase.auth().currentUser) {
+                return firebase.auth().currentUser;
             }
-            return firebase.auth().currentUser;
+            if (Engine._ensureAuthPromise) {
+                return Engine._ensureAuthPromise;
+            }
+            Engine._ensureAuthPromise = (async () => {
+                try {
+                    const persisted = await Engine._waitForInitialAuth(1500);
+                    if (persisted) return persisted;
+
+                    const session = Engine.getCurrentUser();
+                    // 1. Try credentials from session
+                    if (session && session.authEmail && session.authPass) {
+                        try {
+                            const cred = await firebase.auth().signInWithEmailAndPassword(session.authEmail, session.authPass);
+                            if (cred && cred.user) return cred.user;
+                        } catch (e) {
+                            if (e && (e.code === 'auth/user-not-found' || e.code === 'auth/invalid-credential')) {
+                                try {
+                                    const created = await firebase.auth().createUserWithEmailAndPassword(session.authEmail, session.authPass);
+                                    if (created && created.user) return created.user;
+                                } catch (e2) {}
+                            }
+                        }
+                    }
+                    // 2. Try partner personal auth email if session has partnerName & authPass
+                    if (session && session.partnerName && session.authPass) {
+                        try {
+                            const pEmail = Engine.toSafeAuthEmail(session.partnerName + '_' + (session.id || vaultId || ''));
+                            const cred = await firebase.auth().signInWithEmailAndPassword(pEmail, session.authPass).catch(async () => {
+                                return await firebase.auth().createUserWithEmailAndPassword(pEmail, session.authPass);
+                            });
+                            if (cred && cred.user) return cred.user;
+                        } catch (e) {}
+                    }
+                    // 3. Try anonymous sign-in (works for NFC links / token links / fallback)
+                    try {
+                        const anon = await firebase.auth().signInAnonymously();
+                        if (anon && anon.user) return anon.user;
+                    } catch (e) {}
+                    // 4. Only use Master account fallback when the active session IS master
+                    if (session && session.role === 'master') {
+                        try {
+                            const masterCred = await firebase.auth().signInWithEmailAndPassword(Engine.MASTER_EMAIL, Engine.MASTER_PASSWORD);
+                            if (masterCred && masterCred.user) return masterCred.user;
+                        } catch (e) {}
+                    }
+                } catch (err) {
+                    console.warn("ensureAuth note:", err);
+                } finally {
+                    Engine._ensureAuthPromise = null;
+                }
+                return firebase.auth().currentUser;
+            })();
+            return Engine._ensureAuthPromise;
         }
 
         static async isIdentityTaken(folderName, userA, userB) {
@@ -424,24 +484,68 @@
                         throw new Error("❌ Invalid Password for " + username + " 🔒 / كلمة المرور غير صحيحة");
                     }
 
-                    // Authenticate with Firebase Auth using shared folder account
+                    // Authenticate with Firebase Auth using partner's own account or shared folder account
+                    const safeInputPass = inputPass.padEnd(6, '0');
+                    const personalEmail = Engine.toSafeAuthEmail(partnerDisplayName || username);
+                    const scopedEmail = Engine.toSafeAuthEmail((partnerDisplayName || username) + '_' + targetFolder);
                     let authUid = 'partner_' + targetFolder;
-                    try {
-                        const cred = await firebase.auth().signInWithEmailAndPassword(folderAuthEmail, folderAuthPass);
-                        if (cred && cred.user) authUid = cred.user.uid;
-                    } catch (signInErr) {
-                        console.warn("Folder Auth sign-in note:", signInErr.message);
-                        // If folder account not in Firebase Auth, auto-provision it
+                    let usedAuthEmail = folderAuthEmail;
+                    let usedAuthPass = folderAuthPass;
+                    let signedInUser = null;
+
+                    const trySignIn = async (em, pw) => {
+                        if (!em || !pw) return null;
                         try {
-                            const cred = await firebase.auth().createUserWithEmailAndPassword(folderAuthEmail, folderAuthPass);
-                            if (cred && cred.user) authUid = cred.user.uid;
-                        } catch (createErr) {
-                            // If still fails, ensure auth via master or anonymous
-                            await Engine.ensureAuth(targetFolder);
-                            if (firebase.auth().currentUser) {
-                                authUid = firebase.auth().currentUser.uid;
+                            const c = await firebase.auth().signInWithEmailAndPassword(em, pw);
+                            if (c && c.user) return { user: c.user, email: em, pass: pw };
+                        } catch (e) {}
+                        return null;
+                    };
+                    const tryCreate = async (em, pw) => {
+                        if (!em || !pw) return null;
+                        try {
+                            const c = await firebase.auth().createUserWithEmailAndPassword(em, pw);
+                            if (c && c.user) return { user: c.user, email: em, pass: pw };
+                        } catch (e) {}
+                        return null;
+                    };
+
+                    const attempt = await trySignIn(personalEmail, safeInputPass)
+                        || await trySignIn(scopedEmail, safeInputPass)
+                        || await trySignIn(folderAuthEmail, folderAuthPass)
+                        || await trySignIn(folderAuthEmail, safeInputPass)
+                        || await tryCreate(personalEmail, safeInputPass)
+                        || await tryCreate(scopedEmail, safeInputPass)
+                        || await tryCreate(folderAuthEmail, folderAuthPass);
+
+                    if (attempt && attempt.user) {
+                        signedInUser = attempt.user;
+                        authUid = attempt.user.uid;
+                        usedAuthEmail = attempt.email;
+                        usedAuthPass = attempt.pass;
+                    } else {
+                        try {
+                            const anon = await firebase.auth().signInAnonymously();
+                            if (anon && anon.user) {
+                                signedInUser = anon.user;
+                                authUid = anon.user.uid;
                             }
+                        } catch (anonErr) {
+                            console.warn("Partner anon fallback note:", anonErr && anonErr.message);
                         }
+                    }
+
+                    // Resolve canonical RTDB folder key (handles legacy mixed-case vs lowercase folder nodes)
+                    if (signedInUser && targetFolder && targetFolder !== targetFolder.toLowerCase()) {
+                        try {
+                            const exactSnap = await firebase.database().ref(`users/${targetFolder}/settings`).once('value');
+                            if (!exactSnap.exists()) {
+                                const lowerSnap = await firebase.database().ref(`users/${targetFolder.toLowerCase()}/settings`).once('value');
+                                if (lowerSnap.exists()) {
+                                    targetFolder = targetFolder.toLowerCase();
+                                }
+                            }
+                        } catch (e) {}
                     }
 
                     const sessionData = {
@@ -450,8 +554,8 @@
                         role: 'user',
                         side: side,
                         partnerName: partnerDisplayName,
-                        authEmail: folderAuthEmail,
-                        authPass: folderAuthPass,
+                        authEmail: usedAuthEmail,
+                        authPass: usedAuthPass,
                         lastLogin: Date.now()
                     };
 
@@ -459,6 +563,7 @@
                     localStorage.setItem('userRole', 'user');
                     localStorage.setItem('zekra_partner_side', side);
                     localStorage.setItem('zekra_partner_name', partnerDisplayName);
+                    localStorage.setItem('zekra_user_gender', side === 'B' ? 'female' : 'male');
 
                     return { success: true, user: targetFolder, role: 'user', side: side, partnerName: partnerDisplayName };
                 }
@@ -579,8 +684,16 @@
                     lastLogin: Date.now()
                 };
                 
-                if (targetSide) sessionData.side = targetSide;
-                if (targetName) sessionData.displayName = targetName;
+                if (targetSide) {
+                    sessionData.side = targetSide.toUpperCase();
+                    localStorage.setItem('zekra_partner_side', sessionData.side);
+                    localStorage.setItem('zekra_user_gender', sessionData.side === 'B' ? 'female' : 'male');
+                }
+                if (targetName) {
+                    sessionData.displayName = targetName;
+                    sessionData.partnerName = targetName;
+                    localStorage.setItem('zekra_partner_name', targetName);
+                }
                 
                 localStorage.setItem(Engine.SESSION_KEY, JSON.stringify(sessionData));
                 
@@ -720,24 +833,35 @@
 
         static listenToVault(uid, callback) {
             if (!uid) return;
-            firebase.database().ref(`users/${uid}`).on('value', snap => {
-                callback(snap.val() || {});
-            });
+            const attach = () => {
+                const ref = firebase.database().ref(`users/${uid}`);
+                ref.on('value', snap => {
+                    callback(snap.val() || {});
+                }, err => {
+                    console.warn("listenToVault error:", err && err.message);
+                });
+            };
+            Engine.ensureAuth(uid).then(attach).catch(attach);
         }
 
         static async markActivated(uid) {
             if (!uid) return;
-            const ref = firebase.database().ref(`users/${uid}/settings/isActivated`);
-            const snap = await ref.once('value');
-            if (!snap.val()) {
-                await ref.set(true);
-                await firebase.database().ref(`users/${uid}/settings/activatedAt`).set(firebase.database.ServerValue.TIMESTAMP);
-                // Log the activation event
-                await firebase.database().ref('master_logs/activations').push({
-                    uid: uid,
-                    timestamp: firebase.database.ServerValue.TIMESTAMP,
-                    event: "First-Time Card Activation"
-                });
+            try {
+                await Engine.ensureAuth(uid);
+                const ref = firebase.database().ref(`users/${uid}/settings/isActivated`);
+                const snap = await ref.once('value');
+                if (!snap.val()) {
+                    await ref.set(true);
+                    await firebase.database().ref(`users/${uid}/settings/activatedAt`).set(firebase.database.ServerValue.TIMESTAMP);
+                    // Log the activation event
+                    await firebase.database().ref('master_logs/activations').push({
+                        uid: uid,
+                        timestamp: firebase.database.ServerValue.TIMESTAMP,
+                        event: "First-Time Card Activation"
+                    });
+                }
+            } catch (e) {
+                console.warn("markActivated skipped:", e && e.message);
             }
         }
 
@@ -759,15 +883,23 @@
         }
 
         static async loginWithToken(token) {
+            await Engine.ensureAuth();
             const snap = await firebase.database().ref('users').once('value');
             const users = snap.val() || {};
+            const urlSide = (new URLSearchParams(window.location.search).get('side') || '').toUpperCase();
             for (let uid in users) {
                 if (users[uid].settings && users[uid].settings.nfcToken === token) {
                     const user = users[uid];
+                    const side = (urlSide === 'A' || urlSide === 'B') ? urlSide : 'A';
+                    const auth = user.settings?.dualAuth || {};
+                    const partnerName = side === 'B' ? (auth.b_u || user.settings?.partnerB || '') : (auth.a_u || user.settings?.partnerA || user.u || '');
                     localStorage.setItem(Engine.SESSION_KEY, JSON.stringify({
-                        id: user.u, uid: uid, role: user.role || 'user', lastLogin: Date.now()
+                        id: uid, uid: uid, role: user.role || 'user', side: side, partnerName: partnerName, lastLogin: Date.now()
                     }));
-                    return { success: true, user: user.u, role: user.role || 'user' };
+                    localStorage.setItem('zekra_partner_side', side);
+                    if (partnerName) localStorage.setItem('zekra_partner_name', partnerName);
+                    localStorage.setItem('zekra_user_gender', side === 'B' ? 'female' : 'male');
+                    return { success: true, user: uid, role: user.role || 'user', side: side };
                 }
             }
             throw new Error("Invalid or expired NFC Token");
@@ -839,31 +971,19 @@
                         }
                     }
                 });
-                                // 6. Register in Public Partner Lookup (admin_recovery/partner_lookup)
+                // 6. Register in Public Partner Lookup (admin_recovery/partner_lookup)
                 try {
-                    const lookupUpdates = {};
-                    const folderAuthMail = email;
-                    const keyA = Engine.toLookupKey(userA);
-                    const keyB = Engine.toLookupKey(userB);
-                    const keyFolder = Engine.toLookupKey(folderName);
-
-                    if (keyA) {
-                        lookupUpdates[keyA] = {
-                            folder: folderName, side: 'A', pass: passA, name: userA, authEmail: folderAuthMail, authPass: safePassA
-                        };
+                    const keyUser = Engine.toLookupKey(username);
+                    if (keyUser) {
+                        await firebase.database().ref(`admin_recovery/partner_lookup/${keyUser}`).set({
+                            folder: lowerUser,
+                            side: 'A',
+                            pass: password,
+                            name: username,
+                            authEmail: email,
+                            authPass: password.padEnd(6, '0')
+                        });
                     }
-                    if (keyB) {
-                        lookupUpdates[keyB] = {
-                            folder: folderName, side: 'B', pass: passB, name: userB, authEmail: folderAuthMail, authPass: safePassA
-                        };
-                    }
-                    if (keyFolder) {
-                        lookupUpdates[keyFolder] = {
-                            folder: folderName, side: 'A', pass: passA, altPass: passB, name: folderName, authEmail: folderAuthMail, authPass: safePassA
-                        };
-                    }
-                    await firebase.database().ref('admin_recovery/partner_lookup').update(lookupUpdates);
-                    console.log("âœ… Partner lookup indexed for:", userA, "&", userB);
                 } catch(e) {
                     console.warn("Could not index partner lookup:", e.message);
                 }
@@ -917,15 +1037,17 @@
                     uid: folderUid,
                     role: 'user',
                     created: Date.now(),
-                    groupId: folderName,
+                    groupId: lowerFolder,
                     data: {
-                        n: folderName,
+                        n: (userA && userB) ? `${userA} & ${userB}` : folderName,
                         w: "Welcome to your new Sanctuary.",
                         bg: "#FCE4EC",
                         coins: 100
                     },
                     settings: {
                         locked: false,
+                        partnerA: userA,
+                        partnerB: userB,
                         dualAuth: {
                             a_u: userA,
                             a_p: passA,
@@ -934,7 +1056,7 @@
                         }
                     }
                 });
-                                // 6. Register in Public Partner Lookup (admin_recovery/partner_lookup)
+                // 6. Register in Public Partner Lookup (admin_recovery/partner_lookup)
                 try {
                     const lookupUpdates = {};
                     const folderAuthMail = email;
@@ -944,21 +1066,21 @@
 
                     if (keyA) {
                         lookupUpdates[keyA] = {
-                            folder: folderName, side: 'A', pass: passA, name: userA, authEmail: folderAuthMail, authPass: safePassA
+                            folder: lowerFolder, side: 'A', pass: passA, name: userA, authEmail: Engine.toSafeAuthEmail(userA), authPass: safePassA
                         };
                     }
                     if (keyB) {
                         lookupUpdates[keyB] = {
-                            folder: folderName, side: 'B', pass: passB, name: userB, authEmail: folderAuthMail, authPass: safePassA
+                            folder: lowerFolder, side: 'B', pass: passB, name: userB, authEmail: Engine.toSafeAuthEmail(userB), authPass: safePassB
                         };
                     }
                     if (keyFolder) {
                         lookupUpdates[keyFolder] = {
-                            folder: folderName, side: 'A', pass: passA, altPass: passB, name: folderName, authEmail: folderAuthMail, authPass: safePassA
+                            folder: lowerFolder, side: 'A', pass: passA, altPass: passB, name: folderName, authEmail: folderAuthMail, authPass: safePassA
                         };
                     }
                     await firebase.database().ref('admin_recovery/partner_lookup').update(lookupUpdates);
-                    console.log("âœ… Partner lookup indexed for:", userA, "&", userB);
+                    console.log("✅ Partner lookup indexed for:", userA, "&", userB);
                 } catch(e) {
                     console.warn("Could not index partner lookup:", e.message);
                 }
@@ -988,20 +1110,21 @@
                     const userB = identity.parentB || auth.b_u || data?.data?.parentB_name || '';
                     const passA = auth.a_p || '00000000';
                     const passB = auth.b_p || passA;
-                    const email = folderName.toLowerCase() + '@zekra.app';
+                    const safePassA = String(passA).padEnd(6, '0');
+                    const email = Engine.toSafeAuthEmail(folderName);
 
                     if (userA) {
                         updates[Engine.toLookupKey(userA)] = {
-                            folder: folderName, side: 'A', pass: passA, name: userA, authEmail: email, authPass: passA
+                            folder: folderName, side: 'A', pass: passA, name: userA, authEmail: email, authPass: safePassA
                         };
                     }
                     if (userB) {
                         updates[Engine.toLookupKey(userB)] = {
-                            folder: folderName, side: 'B', pass: passB, name: userB, authEmail: email, authPass: passA
+                            folder: folderName, side: 'B', pass: passB, name: userB, authEmail: email, authPass: safePassA
                         };
                     }
                     updates[Engine.toLookupKey(folderName)] = {
-                        folder: folderName, side: 'A', pass: passA, altPass: passB, name: folderName, authEmail: email, authPass: passA
+                        folder: folderName, side: 'A', pass: passA, altPass: passB, name: folderName, authEmail: email, authPass: safePassA
                     };
                 }
                 if (Object.keys(updates).length > 0) {
