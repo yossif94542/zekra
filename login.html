@@ -393,7 +393,24 @@ f.addEventListener('submit',function(e){
         var carry = window.location.search || '';
         var target = 'vault.html' + carry;
         if (result && result.role === 'master') target = 'vault.html' + carry + '#hq';
-        setTimeout(function(){window.location.replace(target)},300);
+        /* a vault the owner has suspended or banned does not get in, even with
+           the right password */
+        var _go=function(){ setTimeout(function(){window.location.replace(target)},300); };
+        try{
+            var _sid=(SanctuaryEngine.getCurrentUser()||{}).id;
+            if(_sid&&firebase.database){
+                firebase.database().ref('users/'+_sid+'/settings/status').once('value').then(function(sn){
+                    var st=String(sn.val()||'active');
+                    if(st==='suspended'||st==='banned'||st==='deleted'){
+                        try{ SanctuaryEngine.logout(); }catch(e){}
+                        showError(st==='suspended'?'This vault is suspended. Ask the owner to activate it again.':'This vault is closed.');
+                        return;
+                    }
+                    _go();
+                }).catch(function(){ _go(); });
+            } else { _go(); }
+        }catch(e){ _go(); }
+
     }).catch(function(err){
         if(settled)return;
         done();
