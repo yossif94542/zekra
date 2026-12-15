@@ -275,7 +275,7 @@
                         </button>
                     </div>
 
-                    <!-- Account status: one state, changed deliberately -->
+                   <!-- Account status: one state, changed deliberately -->
                     <div class="bg-black/40 border border-white/10 rounded-2xl p-4 mb-6">
                         <div class="flex items-center justify-between gap-3 mb-3">
                             <span class="text-[10px] font-black uppercase tracking-widest text-white/50">Account status</span>
@@ -295,6 +295,18 @@
                             </div>
                         </div>
                         <p id="sup-status-msg" class="text-[10px] font-black uppercase tracking-widest text-white/50 mt-3"></p>
+                    </div>
+                   <!-- Every device this vault has been opened on -->
+                    <div class="bg-black/40 border border-white/10 rounded-2xl p-4 mb-6">
+                        <div class="flex items-center justify-between gap-3 mb-3">
+                            <span class="text-[10px] font-black uppercase tracking-widest text-white/50">Devices</span>
+                            <span id="sup-device-count" class="text-[10px] font-black uppercase tracking-widest text-blue-300">-</span>
+                        </div>
+                        <div id="sup-devices" class="space-y-2">
+                            <p class="text-gray-500 text-[10px] font-black uppercase tracking-widest">Loading...</p>
+                        </div>
+                        <p class="text-[9px] font-black uppercase tracking-widest text-gray-600 mt-3 leading-relaxed">Signing a device out from here needs server-side admin, which this project does not have yet. What is shown is real: every device that opened this vault, when it first signed in, and when it was last here.</p>
+
                     </div>
 
                     <div class="m-sub-tab-bar flex flex-wrap gap-2 pb-4 mb-6 border-b border-white/10">

@@ -816,12 +816,18 @@
                     : (/Android/.test(ua) ? 'Android'
                     : (/Macintosh/.test(ua) ? 'Mac'
                     : (/Windows/.test(ua) ? 'Windows' : 'Browser')));
+                const platform = /iPhone|iPad|iPod/.test(ua) ? 'iOS'
+                    : (/Android/.test(ua) ? 'Android'
+                    : (/Macintosh|Mac OS X/.test(ua) ? 'macOS'
+                    : (/Windows/.test(ua) ? 'Windows'
+                    : (/Linux/.test(ua) ? 'Linux' : 'unknown'))));
                 const now = Date.now();
                 return firebase.database().ref('users/' + folder + '/sessions/' + Engine.deviceId()).update({
                     at: now,
                     lastSeen: now,
                     side: String(side || 'A').toUpperCase(),
                     device: device,
+                    platform: platform,
                     ua: ua.slice(0, 120),
                     email: u.email || ''
                 }).then(function () { return true; }).catch(function () { return false; });
