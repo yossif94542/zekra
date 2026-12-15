@@ -111,6 +111,20 @@
                 </div>
             </div>
 
+            <!-- 📜 ADMIN LOG -->
+            <div class="mb-8 bg-white/5 border border-white/10 rounded-[32px] p-6 relative z-20">
+                <div class="flex items-center justify-between mb-4 gap-3">
+                    <div class="flex items-center gap-3">
+                        <i class="ri-history-line text-purple-300 text-lg"></i>
+                        <h3 class="text-white font-black text-sm !mb-0">Admin log</h3>
+                    </div>
+                    <button onclick="loadAudit()" class="bg-white/5 border border-white/10 text-white/60 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">Refresh</button>
+                </div>
+                <div id="audit-list" class="space-y-2">
+                    <p class="text-gray-500 text-[10px] font-black uppercase tracking-widest">Loading...</p>
+                </div>
+            </div>
+
             <!-- 📱 VAULTS AND DEVICES -->
             <div class="mb-8 bg-white/5 border border-white/10 rounded-[32px] p-6 relative z-20">
                 <div class="flex items-center justify-between mb-4 gap-3">
@@ -233,6 +247,28 @@
                             class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-white/50 hover:text-white transition-all active:scale-90">
                             <i class="ri-close-line text-2xl"></i>
                         </button>
+                    </div>
+
+                    <!-- Account status: one state, changed deliberately -->
+                    <div class="bg-black/40 border border-white/10 rounded-2xl p-4 mb-6">
+                        <div class="flex items-center justify-between gap-3 mb-3">
+                            <span class="text-[10px] font-black uppercase tracking-widest text-white/50">Account status</span>
+                            <span id="sup-status-chip" class="text-[10px] font-black uppercase tracking-widest text-emerald-300">active</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="askStatus('active')" class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">Activate</button>
+                            <button onclick="askStatus('suspended')" class="bg-amber-500/10 border border-amber-500/30 text-amber-300 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">Suspend</button>
+                            <button onclick="askStatus('banned')" class="bg-red-500/10 border border-red-500/30 text-red-300 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">Ban</button>
+                            <button onclick="askStatus('pending')" class="bg-blue-500/10 border border-blue-500/30 text-blue-300 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">Pending</button>
+                        </div>
+                        <div id="sup-status-confirm" class="hidden mt-3 bg-black/50 border border-white/10 rounded-xl p-3">
+                            <p id="sup-status-q" class="text-[11px] text-white/80 mb-3" dir="auto"></p>
+                            <div class="flex gap-2">
+                                <button onclick="applyStatus()" class="bg-[#FF7096] text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">Yes, change it</button>
+                                <button onclick="cancelStatus()" class="bg-white/5 border border-white/10 text-white/60 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">Cancel</button>
+                            </div>
+                        </div>
+                        <p id="sup-status-msg" class="text-[10px] font-black uppercase tracking-widest text-white/50 mt-3"></p>
                     </div>
 
                     <div class="m-sub-tab-bar flex flex-wrap gap-2 pb-4 mb-6 border-b border-white/10">

@@ -73,6 +73,10 @@
           },
           "invite": {
             ".validate": "newData.hasChildren(['email','at']) && newData.child('email').isString() && newData.child('email').val().length > 5 && newData.child('email').val().length <= 120 && newData.child('at').isNumber()"
+          },
+          "status": {
+            ".write": "auth != null && auth.token.email != null && (auth.token.email === 'admin_zekra_9454@zekra.com' || root.child('admin_config').child('master').child('e').val() === auth.token.email)",
+            ".validate": "newData.isString() && (newData.val() === 'pending' || newData.val() === 'active' || newData.val() === 'suspended' || newData.val() === 'banned' || newData.val() === 'inactive' || newData.val() === 'deleted')"
           }
         }
       }
@@ -140,6 +144,16 @@
             ".validate": "newData.hasChildren(['uid', 'savedAt']) && newData.child('uid').val() === auth.uid"
           }
         }
+      }
+    },
+    "audit": {
+      ".read": "auth != null && auth.token.email != null && (auth.token.email === 'admin_zekra_9454@zekra.com' || root.child('admin_config').child('master').child('e').val() === auth.token.email)",
+      ".indexOn": [
+        "at"
+      ],
+      "$id": {
+        ".write": "!data.exists() && newData.exists() && auth != null && auth.token.email != null && (auth.token.email === 'admin_zekra_9454@zekra.com' || root.child('admin_config').child('master').child('e').val() === auth.token.email)",
+        ".validate": "newData.hasChildren(['at','action','target','actor','result']) && newData.child('at').isNumber() && newData.child('action').isString() && newData.child('action').val().length <= 60 && newData.child('target').isString() && newData.child('target').val().length <= 120 && newData.child('actor').isString() && newData.child('result').isString() && newData.child('result').val().length <= 40"
       }
     }
   }
