@@ -329,7 +329,10 @@ window.addEventListener('load',function(){
             var uid=cred.user.uid;
             var pv=await SanctuaryEngine.hashSecret(pass);
             await firebase.database().ref('users/'+folder).set({
-                u: him, uid: uid, role: 'user', created: Date.now(),
+                /* no role here: the rules only let the master write a role, and a
+                   vault without one is an ordinary vault everywhere. Writing it was
+                   what made every sign-up fail with permission_denied. */
+                u: him, uid: uid, created: Date.now(),
                 settings: {
                     partnerA: him, partnerB: partner, locked: false, sd: '',
                     ownerUid: uid,
@@ -353,6 +356,8 @@ window.addEventListener('load',function(){
             say('Vault created. Opening it...',false);
             setTimeout(function(){ window.location.replace('vault.html'+(window.location.search||'')); },400);
         }catch(err){
+            /* a buyer who cannot create a vault is the loudest failure there is */
+            try{ if(window.zkError) zkError.capture('auth', err, {component:'create vault', severity:'critical'}); }catch(e){}
             btn.disabled=false; btn.textContent='Create our vault';
             say(friendlyError(err),true);
         }
@@ -409,6 +414,7 @@ f.addEventListener('submit',function(e){
     }).catch(function(err){
         if(settled)return;
         done();
+        try{ if(window.zkError) zkError.capture('auth', err, {component:'sign in', severity:'warning'}); }catch(e){}
         showError(friendlyError(err));
     });
 });
@@ -455,6 +461,7 @@ if(window.ZekraAccount){
             if(acc) goVault();
             // Popup blocked: the page is being sent to Google and comes back here.
         }).catch(function(err){
+            try{ if(window.zkError) zkError.capture('auth', err, {component:'google sign in', severity:'warning'}); }catch(e){}
             gbtn.disabled=false;
             showError(window.ZekraAccount.friendlyError(err));
         });
@@ -494,5 +501,6 @@ if(window.ZekraAccount){
     });
 }
 </script>
+<script src="error-collector.js" defer></script>
 </body>
 </html>

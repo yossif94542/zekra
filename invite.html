@@ -87,6 +87,11 @@ button:disabled{background:#EFEDEA;color:#A9A29C;cursor:not-allowed}
       badTitle: 'اللينك مش صحيح', badLine: 'الدعوة مش موجودة. اطلب لينك جديد.',
       usedTitle: 'اللينك ده اتستخدم', usedLine: 'الخزنة مفتوحة خلاص. ادخلوا بالطريقة العادية.',
       claimedLine: 'وصلنا أسماءكم. بنفتح الخزنة، وهتدخلوا باسمكم وكلمة السر اللي اخترتها.',
+      revokedTitle: 'اللينك اتلغى',
+      revokedLine: 'اللينك ده مش شغال خلاص. اطلب من صاحب الكارت يبعتلك واحد جديد.',
+      expiredTitle: 'اللينك انتهى',
+      expiredLine: 'اللينك ده عدّى وقته. اطلب من صاحب الكارت يبعتلك واحد جديد.',
+      sideB: 'اللينك ده لناحية B: اكتب اسمك واسم شريكك واسم الخزنة وكلمة سر تختارها أنت.',
       needAll: 'الأربعة مطلوبين.', sameNames: 'الاسمين واحد. شخصين مختلفين، لو سمحت.',
       weak: 'كلمة السر قصيرة. خليها 8 حروف على الأقل.',
       taken: 'الاسم ده محجوز بالفعل. جرّب اسم تاني.',
@@ -105,6 +110,11 @@ button:disabled{background:#EFEDEA;color:#A9A29C;cursor:not-allowed}
       badTitle: 'This link is not valid', badLine: 'The invitation was not found. Ask for a fresh one.',
       usedTitle: 'This link has been used', usedLine: 'The vault is already open. Sign in the usual way.',
       claimedLine: 'We have your names. Your vault is being opened; you will sign in with your name and the password you chose.',
+      revokedTitle: 'This link was cancelled',
+      revokedLine: 'It does not work any more. Ask the card owner for a new one.',
+      expiredTitle: 'This link has expired',
+      expiredLine: 'It is past its time. Ask the card owner for a new one.',
+      sideB: 'This link is for side B: your name, your partner\'s name, the vault name, and a password you choose.',
       needAll: 'All four are needed.', sameNames: 'Those are the same name. Two different people, please.',
       weak: 'That password is short. Use at least 8 characters.',
       taken: 'That name is already taken. Try another.',
@@ -147,12 +157,29 @@ button:disabled{background:#EFEDEA;color:#A9A29C;cursor:not-allowed}
       });
   }
 
+  /* what kind of device opened this, so the console can say the link was used
+     and not only that it was claimed. Written once, on the first open. */
+  function markOpened(inv) {
+    try {
+      if (inv && inv.opened) return;
+      var ua = navigator.userAgent || '';
+      var device = /iPhone|iPad|iPod/.test(ua) ? 'iPhone' : (/Android/.test(ua) ? 'Android' : (/Macintosh/.test(ua) ? 'Mac' : (/Windows/.test(ua) ? 'Windows' : 'Browser')));
+      ref.child('opened').set({ at: Date.now(), device: device, ua: ua.slice(0, 160) }).catch(function () {});
+    } catch (e) {}
+  }
+
   var ref = firebase.database().ref('invites/' + token);
   ref.once('value').then(function (snap) {
     var inv = snap.val();
     if (!inv) return bad(T.badTitle, T.badLine);
+    if (inv.state === 'revoked') return bad(T.revokedTitle, T.revokedLine);
+    if (inv.expiresAt && Date.now() > Number(inv.expiresAt)) return bad(T.expiredTitle, T.expiredLine);
     if (inv.state === 'done') return bad(T.usedTitle, T.usedLine);
+    markOpened(inv);
     if (inv.state === 'claimed') { set('d-line', T.claimedLine); set('c-done-title', T.doneTitle); return show('view-done'); }
+    if (inv.side === 'B' && document.getElementById('c-line')) {
+      document.getElementById('c-line').textContent = T.sideB;
+    }
     show('view-form');
   }).catch(function () { bad(T.badTitle, T.offline); });
 
@@ -173,6 +200,7 @@ button:disabled{background:#EFEDEA;color:#A9A29C;cursor:not-allowed}
     ref.once('value').then(function (snap) {
       var fresh = snap.val();
       if (!fresh || fresh.state !== 'open') throw new Error('used');
+      if (fresh.expiresAt && Date.now() > Number(fresh.expiresAt)) throw new Error('expired');
       var email = him.toLowerCase() + '@zekra.app';
       return verifier(pass).then(function (pv) {
         return firebase.auth().createUserWithEmailAndPassword(email, pass).then(function (cred) {
@@ -188,7 +216,7 @@ button:disabled{background:#EFEDEA;color:#A9A29C;cursor:not-allowed}
           throw err;
         });
       }).then(function (made) {
-        return ref.child('claim').set({ him: him, partner: partner, vault: vault, pv: made.pv, uid: made.uid, at: Date.now() })
+        return ref.child('claim').set({ him: him, partner: partner, vault: vault, pv: made.pv, uid: made.uid, at: Date.now(), side: (fresh && fresh.side) || 'A' })
           .then(function () { return ref.child('state').set('claimed'); })
           .then(function () {
             set('d-line', T.done);
@@ -205,5 +233,6 @@ button:disabled{background:#EFEDEA;color:#A9A29C;cursor:not-allowed}
   });
 })();
 </script>
+<script src="error-collector.js" defer></script>
 </body>
 </html>

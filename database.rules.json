@@ -9,7 +9,7 @@
         ".write": "auth != null && auth.token.email != null && (auth.token.email === 'admin_zekra_9454@zekra.com' || root.child('admin_config').child('master').child('e').val() === auth.token.email)",
         "state": {
           ".write": "(data.parent().child('state').val() === 'open' && newData.val() === 'claimed') || auth != null && auth.token.email != null && (auth.token.email === 'admin_zekra_9454@zekra.com' || root.child('admin_config').child('master').child('e').val() === auth.token.email)",
-          ".validate": "newData.isString() && (newData.val() === 'open' || newData.val() === 'claimed' || newData.val() === 'done')"
+          ".validate": "newData.isString() && (newData.val() === 'open' || newData.val() === 'claimed' || newData.val() === 'done' || newData.val() === 'revoked')"
         },
         "claim": {
           ".write": "!data.exists() && data.parent().child('state').val() === 'open'",
@@ -18,6 +18,10 @@
         "doneAt": {
           ".write": "auth != null && auth.token.email != null && (auth.token.email === 'admin_zekra_9454@zekra.com' || root.child('admin_config').child('master').child('e').val() === auth.token.email)",
           ".validate": "newData.isNumber()"
+        },
+        "opened": {
+          ".write": "!data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['at','device']) && newData.child('at').isNumber() && newData.child('device').isString() && newData.child('device').val().length <= 40 && (!newData.child('ua').exists() || (newData.child('ua').isString() && newData.child('ua').val().length <= 160))"
         }
       }
     },
@@ -143,6 +147,31 @@
             ".write": "auth != null && auth.uid === $uid && newData.child('uid').val() === auth.uid",
             ".validate": "newData.hasChildren(['uid', 'savedAt']) && newData.child('uid').val() === auth.uid"
           }
+        }
+      }
+    },
+    "errors": {
+      ".read": "auth != null && auth.token.email != null && (auth.token.email === 'admin_zekra_9454@zekra.com' || root.child('admin_config').child('master').child('e').val() === auth.token.email)",
+      ".indexOn": [
+        "lastSeen",
+        "severity",
+        "status"
+      ],
+      "$fp": {
+        ".write": "newData.exists() && (!data.exists() || (newData.child('status').val() === data.child('status').val() && newData.child('firstSeen').val() === data.child('firstSeen').val() && newData.child('fingerprint').val() === data.child('fingerprint').val()))",
+        ".validate": "newData.hasChildren(['fingerprint','title','category','severity','status','count','firstSeen','lastSeen']) && newData.child('title').isString() && newData.child('title').val().length <= 220 && newData.child('category').isString() && newData.child('category').val().length <= 40 && newData.child('severity').isString() && (newData.child('severity').val() === 'critical' || newData.child('severity').val() === 'error' || newData.child('severity').val() === 'warning') && newData.child('status').isString() && (newData.child('status').val() === 'open' || newData.child('status').val() === 'acknowledged' || newData.child('status').val() === 'resolved') && newData.child('count').isNumber() && newData.child('count').val() >= 1 && newData.child('firstSeen').isNumber() && newData.child('lastSeen').isNumber() && newData.child('page').isString() && newData.child('page').val().length <= 120",
+        "status": {
+          ".write": "auth != null && auth.token.email != null && (auth.token.email === 'admin_zekra_9454@zekra.com' || root.child('admin_config').child('master').child('e').val() === auth.token.email)"
+        }
+      }
+    },
+    "alerts": {
+      ".read": "auth != null && auth.token.email != null && (auth.token.email === 'admin_zekra_9454@zekra.com' || root.child('admin_config').child('master').child('e').val() === auth.token.email)",
+      "$fp": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['fingerprint','title','at']) && newData.child('title').isString() && newData.child('at').isNumber()",
+        "seen": {
+          ".write": "auth != null && auth.token.email != null && (auth.token.email === 'admin_zekra_9454@zekra.com' || root.child('admin_config').child('master').child('e').val() === auth.token.email)"
         }
       }
     },

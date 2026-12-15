@@ -1781,6 +1781,7 @@ body.no-scroll{overflow:hidden}
       AC.pic=url; acPicRender();
       if(note){ note.className='note'; note.textContent='Picture added.'; }
     }).catch(function(e){
+      try{ if(window.zkError) zkError.capture('upload', e, {component:'picture upload', severity:'warning'}); }catch(_e){}
       /* a failed upload leaves no broken icon behind: no picture, no preview */
       if(!AC.pic) acPicRender();
       if($('acPic')) $('acPic').value='';
@@ -1970,6 +1971,7 @@ body.no-scroll{overflow:hidden}
 
 <!-- room switcher: the same two doors as the front door, reachable from inside -->
 
+<script src="error-collector.js" defer></script>
 </body>
 
 </html>
