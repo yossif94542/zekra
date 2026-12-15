@@ -5540,6 +5540,17 @@
     })();
 </script>
 <style>
+/* The console reads top to bottom: what is happening now, then what needs a
+   decision, then the history. Same rhythm on every card so the eye can run down. */
+#master-hq-admin .rounded-\[32px\]{padding:20px;border-radius:26px;margin-bottom:18px}
+#master-hq-admin .rounded-\[32px\] h3{font-size:13px;letter-spacing:.01em}
+#master-hq-admin .rounded-\[32px\] > .flex:first-child{margin-bottom:14px}
+#master-hq-admin .err-chip{padding:7px 12px}
+@media (max-width:430px){
+  #master-hq-admin .m-content{padding-left:12px;padding-right:12px}
+  #master-hq-admin .rounded-\[32px\]{padding:16px;border-radius:22px}
+}
+
 /* a press is a tap, not a text selection; fields and the copy targets keep it */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable="true"],.selectable,.sel,.ctbox{-webkit-user-select:text;user-select:text}
@@ -13153,6 +13164,35 @@ body::before{
                 }
             };
 
+            /* Put the console's cards in the order a person actually needs them:
+               what is happening now, then what needs a decision, then the history.
+               By title, so a card that is not there yet is simply skipped. */
+            window.tidyConsole = function () {
+                try {
+                    const order = ['Right now', 'Error Center', 'Vaults and devices', 'Invitations', 'What customers said', 'Admin log'];
+                    const root = document.getElementById('master-hq-admin');
+                    if (!root) return;
+                    const cards = Array.prototype.slice.call(root.querySelectorAll('div.rounded-\\[32px\\]'));
+                    const wanted = [];
+                    order.forEach(function (title) {
+                        const c = cards.filter(function (x) {
+                            const h = x.querySelector('h3');
+                            return h && h.textContent.trim().toLowerCase() === title.toLowerCase();
+                        })[0];
+                        if (c && wanted.indexOf(c) === -1) wanted.push(c);
+                    });
+                    if (!wanted.length) return;
+                    const parent = wanted[0].parentNode;
+                    /* a marker holds the place, so the order lands exactly as asked */
+                    const marker = document.createElement('div');
+                    parent.insertBefore(marker, wanted[0]);
+                    wanted.forEach(function (c) {
+                        if (c.parentNode === parent) parent.insertBefore(c, marker);
+                    });
+                    parent.removeChild(marker);
+                } catch (e) {}
+            };
+
             /* Every device this vault has been opened on: what it is, when it first
                signed in, when it was last here. Revoking one needs the Admin SDK,
                which this project does not have, so there is no button that lies. */
@@ -13281,6 +13321,7 @@ body::before{
                 if (typeof loadMasterFeedback === 'function') loadMasterFeedback();
                 if (typeof loadMasterInvites === 'function') loadMasterInvites();
                 if (typeof loadMasterVaults === 'function') loadMasterVaults();
+                if (typeof tidyConsole === 'function') setTimeout(tidyConsole, 1200);
                 if (typeof loadErrors === 'function') loadErrors();
             };
 
