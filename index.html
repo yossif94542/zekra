@@ -1186,6 +1186,9 @@
     <script src="studio-flow.js" defer></script>
     <link rel="stylesheet" href="type.css?v=1">
 <link rel="stylesheet" href="arabic.css?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" sizes="32x32" href="athar-logo-navy-32.png">
     <link rel="icon" type="image/png" sizes="512x512" href="athar-logo-navy-512.png">
     <link rel="apple-touch-icon" sizes="180x180" href="athar-logo-navy-180.png">
@@ -1224,268 +1227,280 @@
     <!-- NAVIGATION REMOVED FOR CLEANER LAYOUT -->
 
     <!-- HOME VIEW WRAPPER -->
-    <div id="home-view">
+    <div id="home-view" class="zk-rose">
 
-        <!-- HERO SECTION -->
-        <header class="max-w-7xl mx-auto text-center py-48 px-8 relative z-10 hero-header">
-            <h1 class="hero-title text-7xl md:text-[8rem] mb-12">
-                احكوا حكايتكم في كام دقيقة </h1>
-            <p class="text-3xl text-gray-400 mb-16 max-w-3xl mx-auto font-medium">اعملوا كارت حب تفاعلي،
-                وحطوا فيه أحلى لحظاتكم، وشاركوه بضغطة واحدة.</p>
+        <!-- HERO -->
+        <section class="zr-hero">
+            <div class="zr-wrap">
+                <span class="zr-tag">NFC · صفحة خاصة</span>
+                <h1 class="zr-h1">
+                    <span class="zr-l1">احكوا حكايتكم</span>
+                    <span class="zr-hl"><mark>في كام دقيقة.</mark></span>
+                </h1>
+                <p class="zr-lede">اعملوا صفحة حب تفاعلية، وحطوا فيها أحلى لحظاتكم، وخلّوا الكارت أو الستيكر يفتحها بلمسة واحدة.</p>
 
-            <button onclick="toggleStudio(true, 'soulmate_fixed')" class="btn-3d text-4xl py-8 px-20">اعمل الكارت</button>
-        </header>
-        <!-- THE DOORS: home is the front door to every room -->
-        <section class="zk-doors" id="zk-doors" aria-label="أبواب أثر">
-            <h2>من فين داخل؟</h2>
-            <p class="lead">كل باب وراه حاجة مختلفة. اختار اللي انت رايحله، وتقدر ترجع هنا في أي وقت.</p>
-            <div class="list">
-                <a class="zk-door" href="vault.html">
-                    <span class="ic"><svg viewBox="0 0 24 24"><path d="M4.5 20.5V6.8A2.3 2.3 0 0 1 6.8 4.5h6.4a2.3 2.3 0 0 1 2.3 2.3v13.7"/><path d="M15.5 20.5V11h2.2a1.8 1.8 0 0 1 1.8 1.8v7.7"/><path d="M3 20.5h18"/></svg></span>
-                    <span class="tx"><span class="nm">بيننا</span><span class="desc">الموقع بتاعكم انتوا الاتنين. صور، لحظات، رسايل، خطط، وعداد أيام.</span></span>
-                    <span class="go"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span>
+                <button type="button" class="zr-ticket" onclick="toggleStudio(true, 'soulmate_fixed')">
+                    <span class="zr-notch zr-notch--r" aria-hidden="true"></span>
+                    <span class="zr-notch zr-notch--l" aria-hidden="true"></span>
+                    <span class="zr-ticket-tx">اعمل صفحتك</span>
+                    <span class="zr-ticket-arrow" aria-hidden="true">&#8592;</span>
+                </button>
+                <div class="zr-under">
+                    <a class="zr-underlink" href="https://wa.me/201090672847" target="_blank" rel="noopener">أو اطلبه على واتساب</a>
+                    <a class="zr-underlink" href="#zk-doors">شوف الأبواب</a>
+                </div>
+
+                <div class="zr-cardwrap">
+                    <div class="zr-tape" aria-hidden="true"></div>
+                    <div class="zr-card">
+                        <span class="zr-card-wordmark">أثر</span>
+                        <div class="zr-card-mid">
+                            <div class="zr-card-names">يوسف و جودي</div>
+                            <div class="zr-card-sub">ذكرياتك للأبد</div>
+                        </div>
+                        <div class="zr-card-foot"><span>NFC</span><span>لمسة واحدة تفتح الصفحة</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="zr-band" aria-hidden="true"></div>
+
+        <!-- THE DOORS -->
+        <section class="zr-sec zr-doors" id="zk-doors" aria-label="أبواب أثر">
+            <div class="zr-wrap">
+                <p class="zr-eyebrow">DOORS / 01</p>
+                <h2 class="zr-h2">من فين داخل؟</h2>
+                <p class="zr-lead">كل باب وراه حاجة مختلفة. اختار اللي انت رايحله، وتقدر ترجع هنا في أي وقت.</p>
+                <div class="zr-doorlist">
+                    <a class="zr-door" href="vault.html">
+                        <span class="zr-door-ic"><svg viewBox="0 0 24 24"><path d="M4.5 20.5V6.8A2.3 2.3 0 0 1 6.8 4.5h6.4a2.3 2.3 0 0 1 2.3 2.3v13.7"/><path d="M15.5 20.5V11h2.2a1.8 1.8 0 0 1 1.8 1.8v7.7"/><path d="M3 20.5h18"/></svg></span>
+                        <span class="zr-door-tx"><span class="zr-door-nm">بيننا</span><span class="zr-door-desc">الموقع بتاعكم انتوا الاتنين. صور، لحظات، رسايل، خطط، وعداد أيام.</span></span>
+                        <span class="zr-door-go"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span>
+                    </a>
+                    <a class="zr-door" href="miftah.html">
+                        <span class="zr-door-ic"><svg viewBox="0 0 24 24"><circle cx="7.6" cy="12" r="4.1"/><path d="M11.7 12h9.1"/><path d="M17.4 12v4.6"/><path d="M20.8 12v3.2"/></svg></span>
+                        <span class="zr-door-tx"><span class="zr-door-nm">مفتاح</span><span class="zr-door-desc">خزنتك لوحدك. حساباتك وهويتك، ومحدش يفتحها غيرك.</span></span>
+                        <span class="zr-door-go"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span>
+                    </a>
+                    <div class="zr-door zr-door--soon" aria-disabled="true">
+                        <span class="zr-door-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6v16.8M3.6 12h16.8"/></svg></span>
+                        <span class="zr-door-tx"><span class="zr-door-nm">الدايرة</span><span class="zr-door-desc">لأصحابك. لسه بتتبني.</span></span>
+                        <span class="zr-door-tag">قريبًا</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT IS INSIDE -->
+        <section class="zr-sec zr-sec--surf zr-inside">
+            <div class="zr-wrap">
+                <p class="zr-eyebrow">INSIDE / 02</p>
+                <h2 class="zr-h2">إيه اللي جوه <span class="zr-em">صندوق أثر</span>؟</h2>
+                <div class="zr-tiles">
+                    <div class="zr-tile">
+                        <span class="zr-tile-n">١</span>
+                        <h3 class="zr-tile-t">الظرف</h3>
+                        <p class="zr-tile-d">ورق متعمول بإيد، بيحفظ الكارت أو الستيكر ويخليه شكله حلو.</p>
+                    </div>
+                    <div class="zr-tile">
+                        <span class="zr-tile-n">٢</span>
+                        <h3 class="zr-tile-t">صور وذكريات</h3>
+                        <p class="zr-tile-d">علّق أحلى لحظاتك على الحيطة، وتفضل عايشة على طول.</p>
+                    </div>
+                    <div class="zr-tile">
+                        <span class="zr-tile-n">٣</span>
+                        <h3 class="zr-tile-t">أغنية الحكاية</h3>
+                        <p class="zr-tile-d">اختار اللحن اللي بيحكي حكايتكم.</p>
+                    </div>
+                    <div class="zr-tile zr-tile--wide">
+                        <span class="zr-tile-n">٤</span>
+                        <div>
+                            <h3 class="zr-tile-t">شريحة أثر</h3>
+                            <p class="zr-tile-d">في أي شكل تختاره، بلمسة واحدة بتفتح كل حاجة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THE PLANT -->
+        <section class="zr-sec zr-sec--surf zr-plant">
+            <div class="zr-wrap">
+                <p class="zr-eyebrow">PLANT / 03</p>
+                <h2 class="zr-h2">النبتة اللي <span class="zr-em">بتكبر معاكم</span></h2>
+                <p class="zr-lead">جوه صفحتكم في نبتة واحدة. مش صورة ولا زينة، دي سجل بيحكي اللي بيحصل بينكم من غير كلام.</p>
+
+                <div class="zr-figure">
+                    <div class="zr-figbox">
+                        <img class="zr-dead-img" src="plant/dead-1.png" alt="" aria-hidden="true">
+                        <svg viewBox="0 0 300 360" width="100%" height="100%" role="img"
+                             aria-label="نبتة أثر: الفرع الحيّ في النص، والفرع الميّت معلّق على الشمال">
+                            <defs>
+                                <marker id="zr-ar" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="9" markerHeight="9"
+                                        markerUnits="userSpaceOnUse" orient="auto">
+                                    <path d="M0 0 L8 4 L0 8 z" fill="#121820"/>
+                                </marker>
+                            </defs>
+                            <image href="plant/7-full.png" x="95" y="100" width="190" height="219"/>
+                            <path d="M233 48 C 237 70, 235 86, 233 100" fill="none" stroke="#121820" stroke-width="1.8"
+                                  stroke-linecap="round" marker-end="url(#zr-ar)"/>
+                            <path d="M78 312 C 66 306, 56 302, 46 297" fill="none" stroke="#121820" stroke-width="1.8"
+                                  stroke-linecap="round" marker-end="url(#zr-ar)"/>
+                        </svg>
+                        <div class="zr-anno zr-anno--live"><b>الفرع الحيّ</b><span>بيكبر من الكلام الحلو</span></div>
+                        <div class="zr-anno zr-anno--dead"><b>الفرع الميّت</b><span>بيفضل معلّق لحد ما تتحل</span></div>
+                    </div>
+                </div>
+
+                <p class="zr-plantp">كل كلمة حلوة بتكتبوها لبعض بتطلّع ورقة. خمس كلمات، ورقة جديدة، ولحد ما النبتة تبقى شجرة مليانة ورد. يعني حاجة بتكبر في إيديكم انتوا الاتنين، مش في إيد حد تاني.</p>
+                <p class="zr-plantp">وفي نفس الأصيص فرع تاني، ميّت. بيطلع لما تبقى في حاجة معلّقة بينكم، حاجة في «نتكلم فيه» محدش رد عليها. كل ما الحاجات المعلّقة تزيد، الفرع بيتدلدل أكتر.</p>
+                <p class="zr-plantp">وأول ما الحاجة تتحل، الفرع بيرجع يتلم، والنبتة تقف لوحدها تاني. مفيش حاجة بتتمسح، ومفيش عقاب. النبتة بس بتوريكم اللي انتوا الاتنين لسه بتقولوه.</p>
+            </div>
+        </section>
+
+        <div class="zr-band zr-band--surf" aria-hidden="true"></div>
+
+        <!-- THE COLLECTION -->
+        <section class="zr-sec zr-shop">
+            <div class="zr-wrap">
+                <p class="zr-eyebrow">SHOP / 04</p>
+                <h2 class="zr-h2">المجموعة <span class="zr-em">بتاعة أثر</span></h2>
+                <p class="zr-lead">الشكل انت اللي تختاره. المحتوى واحد: صفحتكم، واللي بيحبكم يوصلها بلمسة واحدة.</p>
+                <div class="zr-forms">
+                    <div class="zr-form">
+                        <span class="zr-form-ic"><svg viewBox="0 0 24 24"><rect x="2.6" y="6" width="18.8" height="12" rx="2"/><path d="M2.6 10h18.8"/></svg></span>
+                        <h3 class="zr-form-t">كارت</h3>
+                        <p class="zr-form-d">بحجم الكارت، بيدخل المحفظة.</p>
+                    </div>
+                    <div class="zr-form">
+                        <span class="zr-form-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" stroke-dasharray="3.2 2.6"/><circle cx="12" cy="12" r="3"/></svg></span>
+                        <h3 class="zr-form-t">ستيكر شفاف</h3>
+                        <p class="zr-form-d">بيلزق على الموبايل ومش بيتشاف.</p>
+                    </div>
+                    <div class="zr-form">
+                        <span class="zr-form-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9.5h8M8 13h8M8 16.5h4.6"/></svg></span>
+                        <h3 class="zr-form-t">ستيكر مطبوع</h3>
+                        <p class="zr-form-d">مطبوع بلون التصميم، وبيتحط على أي حاجة.</p>
+                    </div>
+                    <div class="zr-form">
+                        <span class="zr-form-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M9 4h6"/><path d="M12 4v5"/></svg></span>
+                        <h3 class="zr-form-t">ميدالية</h3>
+                        <p class="zr-form-d">بتتعلّق مع المفاتيح أو الشنطة.</p>
+                    </div>
+                </div>
+                <div class="zr-shopgrid">
+                    <div data-open-studio="soulmate_fixed" role="button" tabindex="0" onclick="toggleStudio(true, 'soulmate_fixed')" class="zr-shopcard">
+                        <div class="zr-shopart">
+                            <div class="zr-minicard zr-minicard--a"><span class="zr-card-wordmark">أثر</span><span class="zr-minicard-label">له</span></div>
+                            <div class="zr-minicard zr-minicard--b"><span class="zr-card-wordmark">أثر</span><span class="zr-minicard-label">لها</span></div>
+                        </div>
+                        <div class="zr-shopbody">
+                            <h3 class="zr-tile-t">أثر · إصدار الأزواج</h3>
+                            <p class="zr-shopkicker">قالب جاهز</p>
+                            <button type="button" class="zr-shopbtn"><i class="ri-magic-line"></i> اختار القالب</button>
+                        </div>
+                    </div>
+                    <div data-open-studio="clear-pro" role="button" tabindex="0" onclick="toggleStudio(true, 'clear-pro')" class="zr-shopcard">
+                        <div class="zr-shopart zr-shopart--brush"><i class="ri-paint-fill"></i></div>
+                        <div class="zr-shopbody">
+                            <h3 class="zr-tile-t">تصميم من الأول</h3>
+                            <p class="zr-shopkicker">على مزاجك</p>
+                            <button type="button" class="zr-shopbtn"><i class="ri-brush-line"></i> ابدأ من صفحة فاضية</button>
+                        </div>
+                    </div>
+                    <div class="zr-shopcard zr-shopcard--soon">
+                        <div class="zr-shopart zr-shopart--soon"><i class="ri-lock-2-line"></i></div>
+                        <div class="zr-shopbody">
+                            <h3 class="zr-tile-t">تجربة جديدة</h3>
+                            <p class="zr-shopkicker">قريب</p>
+                            <button type="button" disabled class="zr-shopbtn zr-shopbtn--off"><i class="ri-time-line"></i> مقفول</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="zr-sec zr-how">
+            <div class="zr-wrap">
+                <p class="zr-eyebrow">HOW / 05</p>
+                <h2 class="zr-h2">ثلاث خطوات</h2>
+                <div class="zr-steps">
+                    <div class="zr-step">
+                        <span class="zr-step-n">1</span>
+                        <div><h3 class="zr-tile-t">بتكلمنا على واتساب</h3><p class="zr-tile-d">تقولنا الأسماء، وتختار الشكل اللي عاجبكم.</p></div>
+                    </div>
+                    <div class="zr-step">
+                        <span class="zr-step-n">2</span>
+                        <div><h3 class="zr-tile-t">الشكل اللي اخترته يوصلك</h3><p class="zr-tile-d">واسمكم عليه، جاهز يتقدم.</p></div>
+                    </div>
+                    <div class="zr-step">
+                        <span class="zr-step-n">3</span>
+                        <div><h3 class="zr-tile-t">تلمسه بالموبايل</h3><p class="zr-tile-d">من غير تطبيق ومن غير تسجيل.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OCCASIONS -->
+        <section class="zr-sec zr-sec--surf zr-when">
+            <div class="zr-wrap">
+                <p class="zr-eyebrow">WHEN / 06</p>
+                <h2 class="zr-h2">تستخدمه <span class="zr-em">امتى</span>؟</h2>
+                <div class="zr-tiles">
+                    <div class="zr-tile"><span class="zr-tile-n">١</span><h3 class="zr-tile-t">عيد جوازكم</h3><p class="zr-tile-d">رجّع اللحظة اللي قلتم فيها "أيوه" للأبد.</p></div>
+                    <div class="zr-tile"><span class="zr-tile-n">٢</span><h3 class="zr-tile-t">عيد ميلاد</h3><p class="zr-tile-d">أقرب هدية وصلتهم في حياتهم.</p></div>
+                    <div class="zr-tile"><span class="zr-tile-n">٣</span><h3 class="zr-tile-t">بعيد وقريب</h3><p class="zr-tile-d">تفضلوا قريبين حتى لو بينكم بلاد.</p></div>
+                    <div class="zr-tile"><span class="zr-tile-n">٤</span><h3 class="zr-tile-t">من غير مناسبة</h3><p class="zr-tile-d">فاجئهم يوم تلات الصبح من غير سبب.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY -->
+        <section class="zr-sec zr-why">
+            <div class="zr-wrap">
+                <p class="zr-eyebrow">WHY / 07</p>
+                <h2 class="zr-h2">ليه <span class="zr-em">أثر</span>؟</h2>
+                <div class="zr-steps">
+                    <div class="zr-step"><span class="zr-step-n">1</span><div><h3 class="zr-tile-t">قرب مالوش مثيل</h3><p class="zr-tile-d">بيقرّبكم من بعض أكتر.</p></div></div>
+                    <div class="zr-step"><span class="zr-step-n">2</span><div><h3 class="zr-tile-t">شغل بإيد</h3><p class="zr-tile-d">فن تقدر تلمسه.</p></div></div>
+                    <div class="zr-step"><span class="zr-step-n">3</span><div><h3 class="zr-tile-t">سحر في ثانية</h3><p class="zr-tile-d">بيتظبط في ثواني.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STORY -->
+        <section class="zr-sec zr-story">
+            <div class="zr-wrap">
+                <div class="zr-storybox">
+                    <p class="zr-eyebrow">STORY / 08</p>
+                    <h2 class="zr-h2">حكايتنا</h2>
+                    <p class="zr-quote">«عملنا أثر لأننا لقينا إن الهدايا الغالية بتتراكم تراب على الرف، والذكريات الرقمية بتتفرّق وتضيع. عايزين نبني كوبري: حاجة تقدر تمسكها في إيدك، وتفتحلك في نفس اللحظة عالم رقمي معمول لكم انتوا الاتنين بس.»</p>
+                    <div class="zr-storyicons" aria-hidden="true"><i class="ri-cloud-line"></i><i class="ri-heart-3-line"></i><i class="ri-camera-3-line"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL -->
+        <section class="zr-final">
+            <div class="zr-wrap">
+                <h2 class="zr-final-h">اطلبوا <mark>أثركم.</mark></h2>
+                <p class="zr-final-p">ابعتلنا الأسماء على واتساب، وإحنا نجهز الطلب ونوصله لحد عندكم.</p>
+                <a class="zr-ticket zr-ticket--light" href="https://wa.me/201090672847" target="_blank" rel="noopener">
+                    <span class="zr-notch zr-notch--r" aria-hidden="true"></span>
+                    <span class="zr-notch zr-notch--l" aria-hidden="true"></span>
+                    <span class="zr-ticket-tx">افتح واتساب</span>
+                    <span class="zr-ticket-arrow" aria-hidden="true">&#8592;</span>
                 </a>
-                <a class="zk-door" href="miftah.html">
-                    <span class="ic"><svg viewBox="0 0 24 24"><circle cx="7.6" cy="12" r="4.1"/><path d="M11.7 12h9.1"/><path d="M17.4 12v4.6"/><path d="M20.8 12v3.2"/></svg></span>
-                    <span class="tx"><span class="nm">مفتاح</span><span class="desc">خزنتك لوحدك. حساباتك وهويتك، ومحدش يفتحها غيرك.</span></span>
-                    <span class="go"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span>
-                </a>
-                <div class="zk-door zk-door--soon" aria-disabled="true">
-                    <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6v16.8M3.6 12h16.8"/></svg></span>
-                    <span class="tx"><span class="nm">الدايرة</span><span class="desc">لأصحابك. لسه بتتبني.</span></span>
-                    <span class="tag">قريبًا</span>
-                </div>
+                <p class="zr-fine">بيترد عليه في نفس اليوم.</p>
             </div>
         </section>
 
-
-        <div class="blob-divider">
-            <svg viewBox="0 0 1440 320" class="absolute w-full h-full fill-white">
-                <path
-                    d="M0,192L48,176C96,160,192,128,288,112C384,96,480,96,576,122.7C672,149,768,203,864,197.3C960,192,1056,128,1152,101.3C1248,75,1344,85,1392,90.7L1440,96L1440,320L1392,320C1440,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z">
-                </path>
-            </svg>
-        </div>
-
-        <!-- ZEKRA BOUTIQUE GRID -->
-        <section class="py-16 md:py-32 px-4 md:px-8 bg-white relative z-10 overflow-hidden">
-            <div class="max-w-7xl mx-auto">
-                <h2 class="text-6xl md:text-7xl mb-16 text-center text-gray-800">المجموعة <span
-                        class="text-[var(--color-accent)]">بتاعة أثر</span></h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
-                    <!-- Slot 1: Zekra Pairs Edition (Fixed Template) -->
-                    <div data-open-studio="soulmate_fixed" role="button" tabindex="0" onclick="toggleStudio(true, 'soulmate_fixed')"
-                        class="group relative doodle-box overflow-hidden cursor-pointer transition-all duration-300 bg-[var(--color-surface)] border-[var(--color-line)] flex flex-col">
-                        <div
-                            class="w-full h-48 md:h-64 object-cover flex items-center justify-center bg-gradient-to-br from-[var(--bg)] to-[var(--color-accent-soft)] relative">
-                            <div class="card-placeholder absolute top-[12%] h-[70%] aspect-[3/4] left-4 -rotate-8 z-10">
-                                <span class="brand-wordmark"></span>
-                                <span class="card-placeholder-rule"></span>
-                                <span class="card-placeholder-label">له</span>
-                            </div>
-                            <div class="card-placeholder absolute top-[12%] h-[70%] aspect-[3/4] right-4 rotate-8 z-20">
-                                <span class="brand-wordmark"></span>
-                                <span class="card-placeholder-rule"></span>
-                                <span class="card-placeholder-label">لها</span>
-                            </div>
-                        </div>
-                        <div class="p-4 bg-white border-t border-gray-100 flex-1 flex flex-col justify-between">
-                            <div>
-                                <h3 class="text-2xl md:text-3xl text-gray-800">أثر · إصدار الأزواج </h3>
-                                <p class="text-[var(--color-accent)] font-black text-sm mt-1 uppercase tracking-widest">قالب جاهز</p>
-                            </div>
-                            <div class="flex gap-2 mt-4">
-                                <button type="button"
-                                    class="flex-1 min-h-[44px] py-3 rounded-xl text-sm font-bold text-[var(--color-on-accent)] bg-[var(--color-accent)]">
-                                    <i class="ri-magic-line"></i> اختار القالب</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Slot 2: Custom Design (Blank Canvas) -->
-                    <div data-open-studio="clear-pro" role="button" tabindex="0" onclick="toggleStudio(true, 'clear-pro')"
-                        class="group relative doodle-box overflow-hidden cursor-pointer transition-all duration-300 bg-[var(--color-surface)] border-[var(--color-line)] flex flex-col">
-                        <div
-                            class="w-full h-48 md:h-64 flex items-center justify-center bg-gradient-to-br from-[var(--bg)] to-[var(--color-accent-soft)] relative overflow-hidden">
-                            <i class="ri-brush-3-line text-8xl text-[var(--color-accent-soft)] absolute -bottom-4 -right-4"></i>
-                            <i class="ri-paint-fill text-6xl text-[var(--color-accent)] relative z-10"></i>
-                        </div>
-                        <div class="p-4 flex-1 flex flex-col justify-between border-t border-[var(--color-line)]">
-                            <div>
-                                <h3 class="text-2xl md:text-3xl text-[var(--color-ink)]">تصميم من الأول </h3>
-                                <p class="text-[var(--color-accent)] font-black text-sm mt-1 uppercase tracking-widest">على مزاجك</p>
-                            </div>
-                            <div class="flex gap-2 mt-4">
-                                <button type="button"
-                                    class="flex-1 min-h-[44px] py-3 rounded-xl text-sm font-bold text-[var(--color-surface)] bg-[var(--color-ink)]">
-                                    <i class="ri-brush-line"></i> ابدأ من صفحة فاضية</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Slot 3: Coming Soon -->
-                    <div
-                        class="group relative doodle-box overflow-hidden bg-[var(--bg)] border-[var(--color-line)] flex flex-col">
-                        <div class="w-full h-48 md:h-64 flex items-center justify-center bg-[var(--color-surface)] relative">
-                            <i class="ri-lock-2-line text-6xl text-[var(--muted)]"></i>
-                        </div>
-                        <div class="p-4 flex-1 flex flex-col justify-between border-t border-[var(--color-line)]">
-                            <div>
-                                <p class="text-[var(--muted)] font-black text-sm mt-1 uppercase tracking-widest">تجربة جديدة</p>
-                            </div>
-                            <div class="flex gap-2 mt-4">
-                                <button disabled
-                                    class="flex-1 min-h-[44px] py-3 rounded-xl text-sm font-bold text-[var(--muted)] bg-transparent border border-[var(--color-line)] cursor-not-allowed">
-                                    <i class="ri-time-line"></i> مقفول</button>
-                            </div>
-                        </div>
-                    </div>
-
-
-
-                </div>
-            </div>
-        </section>
-
-        <!-- THE ZEKRA BOX SECTION -->
-        <section class="py-16 md:py-32 px-8 bg-white relative z-10">
-            <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-20">
-                <div class="flex-1 space-y-10">
-                    <h2 class="text-7xl">إيه اللي جوه <br> <span class="text-[var(--color-accent)]">صندوق أثر</span>؟</h2>
-                    <div class="space-y-6">
-                        <div class="flex items-start gap-6">
-                            <div
-                                class="w-16 h-16 bg-mint doodle-box rounded-3xl flex items-center justify-center flex-shrink-0">
-                                <i class="ri-mail-star-line text-3xl"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-3xl mb-2">الظرف</h3>
-                                <p class="text-gray-400 text-xl">ورق متعمول بإيد، بيحفظ الكارت بتاعك ويخليه شكله حلو.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-6">
-                            <div
-                                class="w-16 h-16 bg-[var(--color-accent-soft)] doodle-box rounded-3xl flex items-center justify-center flex-shrink-0">
-                                <i class="ri-image-line text-3xl"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-3xl mb-2">صور وذكريات</h3>
-                                <p class="text-gray-400 text-xl">علّق أحلى لحظاتك على الحيطة، وتفضل عايشة على طول.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-6">
-                            <div
-                                class="w-16 h-16 bg-blue-100 doodle-box rounded-3xl flex items-center justify-center flex-shrink-0">
-                                <i class="ri-music-2-line text-3xl"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-3xl mb-2">أغنية الحكاية</h3>
-                                <p class="text-gray-400 text-xl">اختار اللحن اللي بيحكي حكايتكم.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-6">
-                            <div
-                                class="w-16 h-16 bg-lavender doodle-box rounded-3xl flex items-center justify-center flex-shrink-0">
-                                <i class="ri-rfid-fill text-3xl"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-3xl mb-2">كارت أثر الذكي</h3>
-                                <p class="text-gray-400 text-xl">بضغطة واحدة بيفتح كل حاجة.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="flex-1">
-                    <!-- 3D STYLE ILLUSTRATION BOX -->
-                    <div class="doodle-box p-4 bg-[var(--color-accent-soft)] relative rotate-3 scale-110">
-                        <div
-                            class="bg-white doodle-box p-10 h-96 flex flex-col items-center justify-center text-center">
-                            <i class="ri-archive-line text-9xl text-pink-200 mb-6"></i>
-                            <p class="f-script text-4xl text-gray-300">ذكرياتك للأبد</p>
-                        </div>
-                        <i class="ri-star-smile-fill text-6xl text-yellow-300 absolute -top-8 right-1 float"></i>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- OCCASIONS SECTION -->
-        <section class="py-16 md:py-32 px-8 relative z-10 bg-[var(--paper)]">
-            <div class="max-w-7xl mx-auto">
-                <h2 class="text-8xl max-[359px]:text-7xl text-center mb-12 md:mb-24">تستخدمه <span class="text-[var(--color-accent)]">امتى</span>؟</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-                    <div
-                        class="doodle-box p-8 bg-white rotate-[-2deg] hover:rotate-0 transition-transform cursor-pointer">
-                        <i class="ri-vip-diamond-line text-6xl text-[var(--color-accent)] mb-6 block"></i>
-                        <h3 class="text-3xl mb-4">عيد جوازكم</h3>
-                        <p class="text-xl text-gray-400">رجّع اللحظة اللي قلتم فيها "أيوه" للأبد.</p>
-                    </div>
-                    <div
-                        class="doodle-box p-8 bg-mint rotate-[3deg] hover:rotate-0 transition-transform cursor-pointer">
-                        <i class="ri-cake-3-line text-6xl text-blue-500 mb-6 block"></i>
-                        <h3 class="text-3xl mb-4">عيد ميلاد</h3>
-                        <p class="text-xl text-gray-400">أقرب هدية وصلتهم في حياتهم.</p>
-                    </div>
-                    <div
-                        class="doodle-box p-8 bg-lavender rotate-[-1deg] hover:rotate-0 transition-transform cursor-pointer">
-                        <i class="ri-plane-line text-6xl text-purple-500 mb-6 block"></i>
-                        <h3 class="text-3xl mb-4">بعيد وقريب</h3>
-                        <p class="text-xl text-gray-400">تفضلوا قريبين حتى لو بينكم بلاد.</p>
-                    </div>
-                    <div
-                        class="doodle-box p-8 bg-blue-100 rotate-[4deg] hover:rotate-0 transition-transform cursor-pointer">
-                        <i class="ri-heart-2-line text-6xl text-red-500 mb-6 block"></i>
-                        <h3 class="text-3xl mb-4">من غير مناسبة</h3>
-                        <p class="text-xl text-gray-400">فاجئهم يوم تلات الصبح من غير سبب.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- WHY ZEKRA SECTION -->
-        <section class="py-16 md:py-32 px-8 bg-[var(--paper)] relative z-10">
-            <div class="max-w-6xl mx-auto text-center">
-                <h2 class="text-7xl mb-10 md:mb-20">ليه <span class="text-[var(--color-accent)]">أثر</span>؟</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                    <div class="flex flex-col items-center">
-                        <div
-                            class="w-32 h-32 bg-white doodle-box flex items-center justify-center text-6xl mb-6 shadow-lg hover:-translate-y-2 transition-transform">
-                            <i class="ri-heart-3-line text-[var(--color-accent)]" aria-hidden="true"></i></div>
-                        <h3 class="text-3xl mb-4">قرب مالوش مثيل</h3>
-                        <p class="text-xl text-gray-500">بيقرّبكم من بعض أكتر.</p>
-                    </div>
-                    <div class="flex flex-col items-center">
-                        <div
-                            class="w-32 h-32 bg-white doodle-box flex items-center justify-center text-6xl mb-6 shadow-lg hover:-translate-y-2 transition-transform delay-100">
-                            <i class="ri-vip-diamond-line text-blue-400" aria-hidden="true"></i></div>
-                        <h3 class="text-3xl mb-4">شغل بإيد</h3>
-                        <p class="text-xl text-gray-500">فن تقدر تلمسه.</p>
-                    </div>
-                    <div class="flex flex-col items-center">
-                        <div
-                            class="w-32 h-32 bg-white doodle-box flex items-center justify-center text-6xl mb-6 shadow-lg hover:-translate-y-2 transition-transform delay-200">
-                            <i class="ri-rocket-2-line text-purple-400" aria-hidden="true"></i></div>
-                        <h3 class="text-3xl mb-4">سحر في ثانية</h3>
-                        <p class="text-xl text-gray-500">بيتظبط في ثواني.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- OUR STORY SECTION -->
-        <section class="py-16 md:py-32 px-8 bg-white relative z-10">
-            <div class="max-w-4xl mx-auto doodle-box p-6 md:p-16 bg-[var(--color-accent-soft)] text-center space-y-10">
-                <h2 class="text-7xl">حكايتنا</h2>
-                <p class="text-2xl leading-relaxed text-gray-500">«عملنا أثر لأننا لقينا إن الهدايا الغالية بتتراكم تراب على الرف، والذكريات الرقمية بتتفرّق وتضيع. عايزين نبني كوبري: حاجة تقدر تمسكها في إيدك، وتفتحلك في نفس اللحظة عالم رقمي معمول لكم انتوا الاتنين بس.»</p>
-                <div class="flex justify-center gap-6">
-                    <i class="ri-cloud-line text-5xl text-blue-300"></i>
-                    <i class="ri-heart-3-line text-5xl text-[var(--color-accent)] jitter"></i>
-                    <i class="ri-camera-3-line text-5xl text-purple-300"></i>
-                </div>
-            </div>
-        </section>
     </div> <!-- END HOME VIEW -->
+
+
+
 
     <!-- FULL SCREEN STUDIO OVERLAY (LIVE PREVIEW ENGINE) -->
     <div id="studio-overlay"
@@ -4175,6 +4190,8 @@
     </script>
 <script src="feedback-prompt.js" data-lang="en" defer></script>
 <script src="error-collector.js" defer></script>
+
+
 </body>
 
 </html>
@@ -4428,3 +4445,179 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
   border-radius:999px;padding:2px 7px;align-self:center;white-space:nowrap}
 </style>
 <!-- ===== /ATHAR DOORS ===== -->
+
+<style id="zk-rose-style">
+/* ===== Athar landing: Rose layout, Nile blue palette ===== */
+:root{
+  --zr-field:#A9C6D8;
+  --zr-surf:#FBF4E6;
+  --zr-ink:#121820;
+  --zr-tile:#FDFAF4;
+  --zr-ink70:rgba(18,24,32,.78);
+  --zr-ink50:rgba(18,24,32,.56);
+  --zr-shadow:rgba(18,24,32,.18);
+}
+body{background:var(--zr-field);}
+#global-header{border-bottom:2px solid rgba(18,24,32,.14);}
+#global-header:hover{background:rgba(251,244,230,.35);border-bottom-color:rgba(18,24,32,.28);}
+.zk-doors-link{color:var(--zr-ink);border:1.5px solid var(--zr-ink);background:transparent;}
+.zk-doors-link:hover{color:var(--zr-ink);border-color:var(--zr-ink);background:rgba(251,244,230,.5);}
+
+#home-view.zk-rose{
+  background:var(--zr-field);color:var(--zr-ink);
+  font-family:'Almarai','IBM Plex Sans Arabic',sans-serif;
+  font-size:13px;line-height:1.85;direction:rtl;text-align:right;
+  padding-bottom:0;
+}
+#home-view.zk-rose *{box-sizing:border-box;}
+#home-view.zk-rose .zr-wrap{max-width:560px;margin:0 auto;padding-inline:20px;}
+#home-view.zk-rose h1,#home-view.zk-rose h2,#home-view.zk-rose h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:700;letter-spacing:0;}
+
+.zr-hero{padding-top:104px;padding-bottom:26px;}
+.zr-tag{display:inline-block;background:var(--zr-ink);color:var(--zr-surf);font-family:'Reem Kufi',sans-serif;font-size:11px;padding:5px 11px;border-radius:3px;margin-bottom:16px;}
+.zr-h1{font-size:40px;line-height:1.45;margin:0 0 14px;}
+.zr-h1 .zr-l1{display:block;padding-bottom:9px;}
+.zr-h1 .zr-hl{display:block;width:fit-content;background:var(--zr-surf);padding:8px 12px 16px;line-height:1.25;border-radius:2px;}
+.zr-h1 .zr-hl mark{background:none;color:inherit;}
+.zr-lede{margin:14px 0 0;font-size:12.5px;line-height:1.95;color:var(--zr-ink70);max-width:310px;}
+
+.zr-ticket{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:20px 0 0;
+  background:var(--zr-ink);color:var(--zr-surf);border:2px solid var(--zr-ink);border-radius:3px;
+  padding:16px 16px 15px;font-family:'Almarai',sans-serif;font-size:14.5px;font-weight:700;text-decoration:none;
+  box-shadow:5px 5px 0 var(--zr-shadow);cursor:pointer;text-align:right;}
+.zr-ticket:before{content:"";position:absolute;top:6px;left:12px;right:12px;border-top:2px dashed rgba(251,244,230,.42);}
+.zr-ticket .zr-ticket-arrow{font-size:16px;line-height:1;opacity:.85;}
+.zr-notch{position:absolute;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:var(--zr-field);border:2px solid var(--zr-ink);}
+.zr-notch--r{right:-8px;}
+.zr-notch--l{left:-8px;}
+.zr-under{display:flex;gap:16px;margin-top:12px;}
+.zr-underlink{font-size:11.5px;color:var(--zr-ink);text-decoration:none;border-bottom:1.5px solid var(--zr-ink);
+  padding:10px 0 2px;min-height:40px;display:inline-flex;align-items:flex-end;}
+.zr-underlink:hover{opacity:.7;}
+
+.zr-cardwrap{position:relative;margin:30px 0 6px;padding:0 6px;}
+.zr-card{position:relative;background:var(--zr-surf);border:2px solid var(--zr-ink);border-radius:6px;
+  padding:16px 16px 12px;transform:rotate(-3deg);box-shadow:7px 7px 0 var(--zr-shadow);
+  display:flex;flex-direction:column;gap:10px;min-height:170px;}
+.zr-card-wordmark{font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:26px;line-height:1;}
+.zr-card-mid{margin-top:auto;}
+.zr-card-names{font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:19px;}
+.zr-card-sub{font-size:10.5px;color:var(--zr-ink50);margin-top:2px;}
+.zr-card-foot{display:flex;justify-content:space-between;align-items:center;border-top:1.5px solid rgba(18,24,32,.25);padding-top:8px;font-size:9px;letter-spacing:.06em;color:var(--zr-ink50);}
+.zr-tape{position:absolute;top:-12px;right:34px;width:66px;height:20px;background:rgba(251,244,230,.72);border:1.5px solid rgba(18,24,32,.22);transform:rotate(4deg);z-index:2;}
+
+.zr-band{height:22px;background-color:var(--zr-surf);
+  background-image:radial-gradient(circle at 11px 22px, var(--zr-surf) 9.5px, var(--zr-ink) 9.5px, var(--zr-ink) 12px, transparent 12px);
+  background-size:22px 22px;background-repeat:repeat-x;border-top:2px solid var(--zr-ink);}
+.zr-band--surf{background-color:var(--zr-field);background-image:radial-gradient(circle at 11px 22px, var(--zr-field) 9.5px, var(--zr-ink) 9.5px, var(--zr-ink) 12px, transparent 12px);}
+
+.zr-sec{padding:30px 0 34px;}
+.zr-sec--surf{background:var(--zr-surf);}
+.zr-eyebrow{font-family:'Inter',sans-serif;font-size:8.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--zr-ink50);margin:0 0 8px;direction:ltr;text-align:left;}
+.zr-h2{font-size:26px;line-height:1.35;margin:0 0 6px;}
+.zr-em{display:inline-block;background:var(--zr-surf);padding:2px 8px 5px;border-radius:2px;line-height:1.4;}
+.zr-sec--surf .zr-em{background:var(--zr-field);}
+.zr-lead{font-size:12px;line-height:1.9;color:var(--zr-ink70);margin:6px 0 0;}
+
+.zr-doorlist{display:grid;gap:11px;margin-top:18px;}
+.zr-door{display:flex;align-items:center;gap:12px;padding:14px;background:var(--zr-tile);
+  border:2px solid var(--zr-ink);border-radius:5px;box-shadow:4px 4px 0 var(--zr-shadow);text-decoration:none;color:inherit;}
+.zr-door:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--zr-shadow);}
+.zr-door-ic{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;background:var(--zr-ink);color:var(--zr-surf);border-radius:4px;}
+.zr-door-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.zr-door-tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;}
+.zr-door-nm{font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:16px;}
+.zr-door-desc{font-size:11px;line-height:1.65;color:var(--zr-ink50);}
+.zr-door-go{color:var(--zr-ink);opacity:.5;}
+.zr-door-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+.zr-door--soon{background:transparent;border-style:dashed;box-shadow:none;}
+.zr-door--soon .zr-door-ic{background:rgba(18,24,32,.18);color:var(--zr-ink);}
+.zr-door-tag{font-family:'Reem Kufi',sans-serif;font-size:9.5px;border:1.5px solid var(--zr-ink);border-radius:100px;padding:2px 8px;}
+
+.zr-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;}
+.zr-tile{background:var(--zr-tile);border:2px solid var(--zr-ink);border-radius:5px;padding:11px 11px 12px;box-shadow:4px 4px 0 var(--zr-shadow);}
+.zr-tile--wide{grid-column:1 / -1;display:flex;align-items:flex-start;gap:12px;}
+.zr-tile-n{display:inline-block;font-family:'Reem Kufi',sans-serif;font-size:11px;line-height:1;margin-bottom:8px;color:var(--zr-ink);}
+.zr-tile-t{font-size:15px;line-height:1.4;margin:0;}
+.zr-tile-d{font-size:11px;line-height:1.7;color:var(--zr-ink50);margin:3px 0 0;}
+
+.zr-shopgrid{display:grid;gap:12px;margin-top:18px;}
+.zr-shopcard{background:var(--zr-tile);border:2px solid var(--zr-ink);border-radius:5px;overflow:hidden;box-shadow:4px 4px 0 var(--zr-shadow);cursor:pointer;}
+.zr-shopart{position:relative;height:132px;display:flex;align-items:center;justify-content:center;gap:14px;background:var(--zr-field);border-bottom:2px solid var(--zr-ink);overflow:hidden;}
+.zr-minicard{width:62px;height:86px;background:var(--zr-surf);border:2px solid var(--zr-ink);border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;padding:7px 6px;}
+.zr-minicard--a{transform:rotate(-8deg);}
+.zr-minicard--b{transform:rotate(8deg);}
+.zr-minicard .zr-card-wordmark{font-size:14px;}
+.zr-minicard-label{font-size:9px;color:var(--zr-ink50);}
+.zr-shopart--brush{color:var(--zr-ink);font-size:44px;}
+.zr-shopart--soon{color:rgba(18,24,32,.45);font-size:40px;}
+.zr-shopbody{padding:11px 12px 13px;}
+.zr-shopkicker{font-family:'Reem Kufi',sans-serif;font-size:10px;color:var(--zr-ink50);margin:2px 0 10px;}
+.zr-shopbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:42px;
+  background:var(--zr-ink);color:var(--zr-surf);border:2px solid var(--zr-ink);border-radius:4px;font-family:'Almarai',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;}
+.zr-shopbtn--off{background:transparent;color:var(--zr-ink50);border-color:rgba(18,24,32,.35);cursor:not-allowed;}
+.zr-shopcard--soon{box-shadow:none;border-style:dashed;cursor:default;}
+
+.zr-steps{margin-top:16px;display:grid;gap:0;}
+.zr-step{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:2px solid rgba(18,24,32,.22);}
+.zr-step:first-child{border-top:none;}
+.zr-step-n{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;background:var(--zr-surf);border:2px solid var(--zr-ink);
+  border-radius:4px;box-shadow:3px 3px 0 var(--zr-shadow);font-family:'Reem Kufi',sans-serif;font-size:13px;font-weight:700;}
+
+.zr-storybox{background:var(--zr-surf);border:2px solid var(--zr-ink);border-radius:5px;padding:18px 16px 20px;box-shadow:5px 5px 0 var(--zr-shadow);}
+.zr-quote{font-size:12.5px;line-height:2;color:var(--zr-ink70);margin:8px 0 0;}
+.zr-storyicons{display:flex;justify-content:flex-start;gap:18px;margin-top:14px;color:var(--zr-ink);font-size:20px;opacity:.75;}
+
+.zr-final{background:var(--zr-ink);color:var(--zr-surf);padding:34px 0 30px;margin-top:0;}
+.zr-final-h{font-size:28px;line-height:1.4;margin:0 0 8px;}
+.zr-final-h mark{display:inline-block;background:var(--zr-surf);color:var(--zr-ink);padding:2px 9px 5px;border-radius:2px;line-height:1.4;}
+.zr-final-p{font-size:12px;line-height:1.9;color:rgba(251,244,230,.76);margin:0 0 18px;max-width:300px;}
+.zr-ticket--light{background:var(--zr-surf);color:var(--zr-ink);border-color:var(--zr-surf);box-shadow:5px 5px 0 rgba(0,0,0,.35);}
+.zr-ticket--light:before{border-top-color:rgba(18,24,32,.28);}
+.zr-ticket--light .zr-notch{background:var(--zr-ink);border-color:var(--zr-surf);}
+.zr-fine{font-size:10px;color:rgba(251,244,230,.5);margin:12px 0 0;}
+
+/* footer follows the palette */
+body > footer.bg-white{background:var(--zr-field);border-top:2px solid var(--zr-ink);}
+body > footer p{color:var(--zr-ink);opacity:.55;}
+body > footer i{color:var(--zr-ink);}
+body > footer i:hover{color:var(--zr-ink) !important;}
+#global-header .btn-minimal{background:var(--zr-surf);border:2px solid var(--zr-ink);border-radius:4px;
+  color:var(--zr-ink);box-shadow:3px 3px 0 var(--zr-shadow);letter-spacing:.04em;}
+#global-header .social-link{background:var(--zr-surf);border:2px solid var(--zr-ink);border-radius:4px;
+  color:var(--zr-ink);box-shadow:3px 3px 0 var(--zr-shadow);}
+
+/* the four NFC forms */
+.zr-forms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;}
+.zr-form{background:var(--zr-tile);border:2px solid var(--zr-ink);border-radius:5px;padding:11px 11px 12px;box-shadow:4px 4px 0 var(--zr-shadow);}
+.zr-form-ic{display:grid;place-items:center;width:34px;height:34px;background:var(--zr-ink);color:var(--zr-surf);border-radius:4px;margin-bottom:9px;}
+.zr-form-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.zr-form-t{font-size:14px;line-height:1.4;margin:0;}
+.zr-form-d{font-size:10.5px;line-height:1.7;color:var(--zr-ink50);margin:3px 0 0;}
+
+/* the plant */
+.zr-plant{border-top:2px solid rgba(18,24,32,.16);}
+.zr-figure{background:var(--zr-field);border:2px solid var(--zr-ink);border-radius:5px;box-shadow:5px 5px 0 var(--zr-shadow);padding:10px;margin-top:18px;}
+.zr-figbox{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:300/360;}
+.zr-figbox svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+/* the dead branch, grey: the same drawing, desaturated, so it reads as dead next to the living one */
+.zr-dead-img{position:absolute;left:1%;top:51.7%;width:46.7%;height:auto;filter:grayscale(1) brightness(.95);}
+.zr-anno{position:absolute;background:var(--zr-surf);border:2px solid var(--zr-ink);border-radius:3px;
+  padding:5px 8px 6px;box-shadow:3px 3px 0 var(--zr-shadow);max-width:47%;line-height:1.45;}
+.zr-anno b{display:block;font-family:'Reem Kufi',sans-serif;font-size:11px;font-weight:700;}
+.zr-anno span{display:block;font-size:9.5px;color:var(--zr-ink70);}
+.zr-anno--live{top:0;right:0;}
+.zr-anno--dead{bottom:0;left:0;}
+.zr-plantp{font-size:12px;line-height:2;color:var(--zr-ink70);margin:14px 0 0;}
+
+/* WORDMARK: the site name, one word, one place. Change "Athar" to "أثر" when he answers. */
+:root{--brand-name:"Athar";}
+
+@media(min-width:640px){
+  #home-view.zk-rose .zr-wrap{max-width:620px;}
+  .zr-h1{font-size:46px;}
+  .zr-shopgrid{grid-template-columns:1fr 1fr;}
+  .zr-doorlist{grid-template-columns:1fr 1fr;}
+}
+</style>
+
